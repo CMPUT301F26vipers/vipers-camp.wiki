@@ -1,1 +1,1 @@
-Welcome to the vipers-camp wiki!
+Welcome to the vipers-camp wiki! To navigate the wiki, use the navigation sidebar.
