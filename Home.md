@@ -1,6 +1,4 @@
-### vipers-camp Wiki
-
-- [[Home|Home]]
+### Welcome to the vipers-camp Wiki!
 
 <details>
 <summary><b>Team Meeting Summaries</b></summary>
