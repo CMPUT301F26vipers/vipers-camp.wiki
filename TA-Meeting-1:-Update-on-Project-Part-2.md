@@ -1,7 +1,7 @@
 ### Meeting 1: Update on Project Part 2
 **Date:** [2026-10-14]
 
-**Attendees:** James, Felix, Shail, Maazin, Ihsan, Angad
+**Attendees:** Huan, Felix, Shail, Maazin, Ihsan, Angad
 
 **Topics Discussed:**
 *   Clarity on the CMPUT 301 Part 2 deliverable requirements
