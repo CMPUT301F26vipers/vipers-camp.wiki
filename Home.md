@@ -3,7 +3,7 @@
 <details>
 <summary><b>Team Meeting Summaries</b></summary>
 
-- [[Meeting 1|TA-Meeting-1:-Update-on-Project-Part-2]]
+- [[TA Meeting 1|TA-Meeting-1:-Update-on-Project-Part-2]]
 
 </details>
 
