@@ -23,7 +23,6 @@
 | Know its profile image, if any | ImageAsset |
 | Know whether the user wants notifications (on by default) | NotificationService |
 | Know whether it has admin rights (`isAdmin`, set by hand in the Firestore console internally) | — |
-| Track the user's current active role (Entrant or Campsite Owner) | - |
 
 ### Campsite
 
