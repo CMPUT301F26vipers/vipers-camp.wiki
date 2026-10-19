@@ -251,8 +251,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Randomly pick the set number of winners from the WAITING entries (everyone, if fewer joined) and mark the rest LOST | Lottery, LotteryEntry |
 | Run the draw through a transaction, so it happens only once even if several devices start it | LotteryRepository |
 | Close a lottery with an empty waiting list, with no winners and no error | Lottery |
-| Draw one replacement winner from the LOST entries when a winner declines during the booking period | LotteryEntry, ReservationController |
-| Ask for the win and loss notifications | NotificationService |
+| Draw one replacement winner from the LOST entries when a winner declines during the booking period | LotteryEntry |
+| Trigger system notifications for winning and losing entries | NotificationService |
 | Use an injected `Random`, so tests are repeatable | — |
 
 ### DrawAndNotifyWorker
