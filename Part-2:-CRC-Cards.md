@@ -201,7 +201,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### DeviceIdentityManager
 
-*Works out who the current user is from their device, with no username or password.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -212,7 +211,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### CampsiteSearchController
 
-*Turns the entrant's search text and filters into a ranked list of campsites.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -224,7 +222,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### CampsiteController
 
-*Handles an owner's work on their own campsites: details, photo, location, availability and QR code.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -236,8 +233,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load the owner's view of a campsite with its lotteries and reservations | CampsiteRepository, LotteryRepository, ReservationRepository, OwnerCampsiteDetailsScreen |
 
 ### LotteryController
-
-*Handles what owners and entrants do with a lottery before its draw: creating, editing, joining, leaving and viewing the waiting list.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -251,8 +246,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### LotteryDrawer
 
-*Runs the random draw for a lottery, and the replacement draw when a winner declines.*
-
 | Responsibilities | Collaborators |
 |---|---|
 | Randomly pick the set number of winners from the WAITING entries (everyone, if fewer joined) and mark the rest LOST | Lottery, LotteryEntry |
@@ -264,7 +257,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### DrawAndNotifyWorker
 
-*The background job that keeps lotteries moving while nobody has the app open. WorkManager runs it about every 15 minutes, and it also runs whenever the app opens.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -274,7 +266,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ReservationController
 
-*Handles a reservation from start to finish: reserving or declining a win, cancelling, rejecting, listing and rating the stay.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -287,7 +278,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### CsvExporter
 
-*Turns a reservation into a CSV file the user can keep outside the app.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -297,7 +287,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### NotificationService
 
-*Decides who gets each notification and delivers it, in the inbox and as a device notification.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -311,7 +300,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### MessageController
 
-*Handles the message thread between an owner and the entrant who holds a reservation.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -321,7 +309,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### DeletionService
 
-*Removes profiles, campsites, owners and images: deletes personal data and marks everything linked to it as removed.*
 
 | Responsibilities | Collaborators |
 |---|---|
