@@ -68,7 +68,7 @@ The cards are grouped into four layers, the same split as Model–View–Control
 |---|---|
 | Know its owner, name, address, region, description/amenities, maximum occupancy and tags | UserProfile |
 | Check that the required fields are filled in and that maximum occupancy is a whole number of at least 1 | — |
-| Know its nightly price (stored in cents), its optional rules and its optional cancellation policy | — |
+| Know its nightly price (stored in dollars i.e. double values), its optional rules and its optional cancellation policy | — |
 | Know its optional promo image and optional map coordinates | ImageAsset |
 | Know its average rating and rating count ("No ratings yet" when the count is 0) | Rating |
 | Know whether it has been removed, so every list and search skips it | — |
