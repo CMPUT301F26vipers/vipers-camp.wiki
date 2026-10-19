@@ -24,6 +24,6 @@
 <details>
 <summary><b>CRC Cards</b></summary>
 
-- [[CRC Card 1|CRC-Card-1]]
+- [[Part 2 CRC Cards|Part-2:-CRC-Cards]]
 
 </details>
