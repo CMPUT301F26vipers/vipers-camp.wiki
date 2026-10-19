@@ -10,14 +10,14 @@
 <details>
 <summary><b>UI Mockup</b></summary>
 
-- [[Mockup 1|Mockup-1]]
+- [[UI Mockup|UI-Mockup]]
 
 </details>
 
 <details>
 <summary><b>Storyboard Sequences</b></summary>
 
-- [[Storyboard 1|Storyboard-1]]
+- [[Storyboard Sequences|Storyboard-Sequences]]
 
 </details>
 
