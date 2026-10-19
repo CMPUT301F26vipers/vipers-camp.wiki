@@ -48,7 +48,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### UserProfile
 
-*One person using the app, identified by their device. The same profile can act as entrant, owner and admin.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -62,7 +61,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Campsite
 
-*A campsite an owner lists. Entrants search for it and join its lotteries.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -75,7 +73,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### AvailabilityCalendar
 
-*The nights one campsite can be booked, and which of those nights are taken.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -87,7 +84,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Lottery
 
-*One lottery: a registration period, a booking period and a draw for one or more campsites.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -102,7 +98,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### LotteryEntry
 
-*One entrant's place on one lottery's waiting list.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -114,7 +109,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Reservation
 
-*A winner's booking of specific nights at one campsite.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -127,7 +121,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Notification
 
-*One item in a user's inbox. All notifications are kept in one top-level collection, which also serves as the admin log.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -139,7 +132,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Message
 
-*One message in the thread between an owner and the entrant who holds a reservation.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -149,7 +141,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### Rating
 
-*One entrant's star rating of one campsite.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -158,7 +149,6 @@ The cards are grouped into four layers, the same split as Model–View–Control
 
 ### ImageAsset
 
-*A record of one uploaded image, so admins can browse every image.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -173,8 +163,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ProfileRepository
 
-*Reads and writes user profiles in Firestore.*
-
 | Responsibilities | Collaborators |
 |---|---|
 | Load the profile for the device's user ID, or report that none exists yet (first launch) | DeviceIdentityManager, UserProfile |
@@ -183,8 +171,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Hard-delete a profile | DeletionService |
 
 ### CampsiteRepository
-
-*Reads and writes campsites in Firestore, together with the data kept under each campsite: its availability calendar and its ratings.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -198,8 +184,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### LotteryRepository
 
-*Reads and writes lotteries and their waiting-list entries in Firestore, including the join and draw transactions.*
-
 | Responsibilities | Collaborators |
 |---|---|
 | Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery |
@@ -212,8 +196,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ReservationRepository
 
-*Reads and writes reservations in Firestore, including the transactions that hold and release nights.*
-
 | Responsibilities | Collaborators |
 |---|---|
 | Create a reservation in a transaction that also holds its nights and sets the entry to RESERVED; fail if another winner took any of those nights first | ReservationController, AvailabilityCalendar, LotteryEntry |
@@ -222,8 +204,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Cancel every active reservation for a campsite or a user | DeletionService |
 
 ### NotificationRepository
-
-*Reads and writes inbox notifications in Firestore.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -235,16 +215,12 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### MessageRepository
 
-*Reads and writes owner–entrant message threads in Firestore.*
-
 | Responsibilities | Collaborators |
 |---|---|
 | Save a message, and listen to one reservation's thread in order | Message |
 | List all threads, most recent first, for the admin message log | Message |
 
 ### ImageRepository
-
-*Uploads and deletes images in Firebase Storage, and keeps a record of each one.*
 
 | Responsibilities | Collaborators |
 |---|---|
