@@ -6,8 +6,8 @@
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
 - **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository)
-- **Logic:** [DeviceIdentityManager](#deviceidentitymanager) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteController](#campsitecontroller) · [LotteryController](#lotterycontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReservationController](#reservationcontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [MessageController](#messagecontroller) · [DeletionService](#deletionservice)
-- **UI:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
+- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteController](#campsitecontroller) · [LotteryController](#lotterycontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReservationController](#reservationcontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [MessageController](#messagecontroller) · [DeletionService](#deletionservice)
+- **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
 ---
 
@@ -197,7 +197,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ---
 
-## Logic layer
+## Controllers (Logic Layer)
 
 ### DeviceIdentityManager
 
@@ -320,7 +320,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ---
 
-## UI layer
+## Views (UI Layer)
 
 Every screen in our storyboard is shown inside `MainActivity`. The six tab screens in the bottom navigation bar each get a card. Every other screen is listed as a collaborator on the cards of the classes it works with; the table below shows where. Screen layouts are on the UI Mockups page.
 
