@@ -269,7 +269,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load the Reserve screen: the won lottery's campsites, their free nights, the nightly price and the total | LotteryEntry, Lottery, AvailabilityCalendar, Campsite |
+| Expose reservation data (campsites, free nights, nightly price, totals) to the UI. | LotteryEntry, Lottery, AvailabilityCalendar, Campsite |
 | Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService |
 | Decline a win: set the entry to DECLINED and trigger one replacement draw | LotteryEntry, LotteryDrawer |
 | Cancel (entrant) or reject with a reason (owner), then notify the entrant | ReservationRepository, NotificationService |
@@ -282,8 +282,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Build a CSV with a header row: reservation number, campsite, location, check-in, check-out, group size, total price, status | Reservation, Campsite |
-| Escape commas and quotes so the file opens correctly in a spreadsheet app | — |
-| Write the file to the location chosen in the system save dialog; do nothing if the dialog is cancelled | ReservationDetailsScreen |
+| Format and escape string data to ensure CSV file integrity i.e. so the file opens correctly in a spreadsheet app | — |
+| Write the file to the location chosen in the system save dialog; do nothing if the dialog is cancelled | - |
 
 ### NotificationService
 
