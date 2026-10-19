@@ -225,24 +225,24 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Validate and save a new or edited campsite; only its owner can edit it | Campsite, CampsiteRepository, CampsiteFormScreen |
-| Upload, replace or remove the promo image; keep the other fields if the upload fails | ImageRepository, CampsiteFormScreen |
-| Look up the address with Android's Geocoder (up to 5 places) and save the chosen coordinates | Campsite, CampsiteFormScreen |
-| Load and save availability (date ranges and single nights) | AvailabilityCalendar, CampsiteRepository, AvailabilityScreen |
-| Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite, OwnerCampsiteDetailsScreen |
-| Load the owner's view of a campsite with its lotteries and reservations | CampsiteRepository, LotteryRepository, ReservationRepository, OwnerCampsiteDetailsScreen |
+| Validate and save a new or edited campsite; only its owner can edit it | Campsite, CampsiteRepository |
+| Upload, replace or remove the promo image; keep the other fields if the upload fails | ImageRepository |
+| Look up the address with Android's Geocoder (up to 5 places) and save the chosen coordinates | Campsite |
+| Load and save availability (date ranges and single nights) | AvailabilityCalendar, CampsiteRepository |
+| Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite |
+| Load the owner's view of a campsite with its lotteries and reservations | CampsiteRepository, LotteryRepository, ReservationRepository |
 
 ### LotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
 | Validate and create a lottery for one or more of the owner's own campsites | Lottery, LotteryRepository, LotteryFormScreen |
-| Edit a lottery while registration is open; after that, explain that it is read-only | Lottery, LotteryFormScreen |
+| Edit a lottery while registration is open; Reject edits and enforce a read-only state after registration closes | Lottery, LotteryFormScreen |
 | Join: check that the group size is between 1 and the campsite's maximum occupancy, then add the entry | LotteryEntry, Campsite, LotteryRepository, CampsiteDetailsScreen |
 | Leave the waiting list before the draw | LotteryRepository, CampsiteDetailsScreen |
-| Give the campsite details screen the active lottery, time left and spots left | Lottery, CampsiteDetailsScreen |
-| Give the owner a live waiting list with names, group sizes, join times and statuses | LotteryRepository, LotteryEntry, WaitingListScreen |
-| Give the owner one lottery's nights, periods, number of winners, status and waiting-list count | Lottery, LotteryDetailsScreen |
+| Expose the active lottery state, time remaining, and available spots to the UI | Lottery, CampsiteDetailsScreen |
+| Provide the owner a real-time waiting list with names, group sizes, join times and statuses through the UI| LotteryRepository, LotteryEntry |
+| Provide to the owner, lottery's nights, periods, number of winners, status and waiting-list count, through UI exposure| Lottery |
 
 ### LotteryDrawer
 
