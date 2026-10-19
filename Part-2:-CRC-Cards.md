@@ -58,6 +58,7 @@ The cards are grouped into four layers, the same split as Model–View–Control
 | Know whether the user wants notifications (on by default) | NotificationService |
 | Know whether it has admin rights (`isAdmin`, set by hand in the Firestore console) | — |
 | Give the name owners see, or "Deleted user" once the profile is gone | — |
+| Track the user's current active role (Entrant or Campsite Owner) and any internal system privileges (Admin) to determine UI screen choice | - |
 
 ### Campsite
 
