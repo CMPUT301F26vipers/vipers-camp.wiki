@@ -2,39 +2,6 @@
 
 > **Initial object-oriented analysis for Project Part 2.** This page covers the most important classes we expect to need. Names, responsibilities and collaborators will change as we build the app, and we will keep this page up to date.
 
-## How to read this page
-
-Each card is one class. It starts with a one-line description of the concept the class represents, followed by:
-
-- **Responsibilities**: what the class *knows* or *does*.
-- **Collaborators**: the classes it works with to carry out that responsibility.
-
-The cards are grouped into four layers, the same split as Model–View–Controller:
-
-| Layer | What it does | Rule |
-|---|---|---|
-| [Model](#model-layer) | Plain data objects plus simple rules about themselves | No Android or Firebase code, so they can be unit tested |
-| [Data](#data-layer) | Reads and writes Firestore and Firebase Storage | The only layer that talks to Firebase |
-| [Logic](#logic-layer) | Multi-step rules: search, join, draw, reserve, notify, delete | Called by the UI and by the background worker; uses the Data layer |
-| [UI](#ui-layer) | Screens: show data, take input, call the Logic layer (simple reads and saves with no extra rules can go straight to a repository) | The six tab screens get cards; every other screen is a collaborator on the cards it works with |
-
-### Design decisions behind these cards
-
-1. **One `UserProfile` per device, with no Entrant, Owner or Admin subclasses.** Anyone who creates a campsite is its owner. An `isAdmin` flag adds the Admin tab, so an admin can still act as an entrant or owner.
-2. **`Lottery` and `LotteryEntry` are separate classes.** An entry's ID is `lotteryId_userId`, so each user can be on a waiting list only once.
-3. **Join, draw, reserve, cancel and reject each run in a Firestore transaction**, so two devices can never double-book a night or run the same draw twice.
-4. **Removal is soft for records and hard for personal data.** Campsites, lotteries, entries and reservations get a removed flag or status; profiles and images are deleted.
-5. **There is no paid backend.** A WorkManager worker on each device starts due draws and shows device notifications.
-
-### Status values
-
-| Class | Values |
-|---|---|
-| `Lottery` | UPCOMING, OPEN, DRAWN, CLOSED (plus a removed flag) |
-| `LotteryEntry` | WAITING, WON, LOST, DECLINED, RESERVED, EXPIRED, REMOVED |
-| `Reservation` | ACTIVE, CANCELLED, REJECTED |
-| `Notification` type | WON, NOT_SELECTED, RESERVATION_CONFIRMED, RESERVATION_CANCELLED, RESERVATION_REJECTED, OWNER_BROADCAST, NEW_MESSAGE, CAMPSITE_REMOVED |
-
 ### Contents
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
