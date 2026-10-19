@@ -23,7 +23,6 @@
 | Know its profile image, if any | ImageAsset |
 | Know whether the user wants notifications (on by default) | NotificationService |
 | Know whether it has admin rights (`isAdmin`, set by hand in the Firestore console internally) | — |
-| Give the name owners see, or "Deleted user" once the profile is gone | — |
 | Track the user's current active role (Entrant or Campsite Owner) | - |
 
 ### Campsite
@@ -136,6 +135,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Create and update profiles, including the notification setting | UserProfile, OnboardingScreen, ProfileScreen |
 | List all profiles for admins, with whether each one owns campsites | UserProfile, CampsiteRepository |
 | Hard-delete a profile | DeletionService |
+| Look up a display name; return "Deleted user" if the profile no longer exists. | UserProfile |
 
 ### CampsiteRepository
 
