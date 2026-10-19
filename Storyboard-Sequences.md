@@ -1,0 +1,39 @@
+# Storyboard Sequences
+
+Each storyboard starts from the app's entry point (the Welcome screen on first launch, then Home) and follows a user through every screen they reach. The US numbers above each screen are the user stories that step covers; the hand shows what the user taps, and arrows show the order. The mockup for every screen is on the [[UI Mockup]] page. Click an image to see it full size.
+
+## Use-case flows
+
+### Storyboard A1 · Entrant: launch, search, scan, join and rate
+![Storyboard A1 · Entrant: launch, search, scan, join and rate](images/Storyboard-01-SSB1-Entrant-Flows.png)
+
+### Storyboard A2 · Entrant: win and reserve, reservations, profile
+![Storyboard A2 · Entrant: win and reserve, reservations, profile](images/Storyboard-02-SSB1b-Entrant-Flows-2.png)
+
+### Storyboard A3 · Entrant: losing the draw, other notifications, past reservations and CSV
+![Storyboard A3 · Entrant: losing the draw, other notifications, past reservations and CSV](images/Storyboard-03-SSB1c-Entrant-Flows-3.png)
+
+### Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations
+![Storyboard B · Campsite Owner](images/Storyboard-04-SSB2-Owner-Flows.png)
+
+### Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications
+![Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications](images/Storyboard-05-SSB2b-Owner-Flows-2.png)
+
+### Storyboard C · Admin: removing campsites, profiles and images, and the logs
+![Storyboard C · Admin](images/Storyboard-06-SSB3-Admin-Flows.png)
+
+### Storyboard C2 · Admin: removing a user from the list
+![Storyboard C2 · Admin: removing a user from the list](images/Storyboard-07-SSB3b-Admin-Flows-2.png)
+
+## Customer scenarios
+
+The three scenarios from the project description, shown step by step.
+
+### Scenario 1 · Banff: scan a poster, win, then decline
+![Scenario 1 · Banff: scan a poster, win, then decline](images/Storyboard-08-SSC1-Scenario-1-Banff.png)
+
+### Scenario 2 · Hinton–Grande Cache: an owner publishes a campsite and a lottery
+![Scenario 2 · Hinton–Grande Cache: an owner publishes a campsite and a lottery](images/Storyboard-09-SSC2-Scenario-2-Hinton.png)
+
+### Scenario 3 · Jasper: no lottery, win elsewhere, then a forest fire
+![Scenario 3 · Jasper: no lottery, win elsewhere, then a forest fire](images/Storyboard-10-SSC3-Scenario-3-Jasper.png)
