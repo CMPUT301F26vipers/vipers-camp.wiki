@@ -205,8 +205,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Get a stable ID for this device that stays the same across restarts | — |
-| At launch, open the first-launch profile screen if there is no profile, and Home if there is one | ProfileRepository, MainActivity, OnboardingScreen, HomeScreen |
-| Give every other class the current user's ID and profile | UserProfile |
+| Determine the intial app route/sequence i.e. Onboarding or Home screen based on profile existence | ProfileRepository |
+| Maintain and provide the active user's ID and profile to the rest of the application. | UserProfile |
 | Treat the device as new once its profile has been deleted | DeletionService |
 
 ### CampsiteSearchController
@@ -216,9 +216,9 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Get name-prefix results, then apply the region, date-range and guest filters on the device | CampsiteRepository, Campsite, AvailabilityCalendar |
 | Combine the filters with the search text; clear all filters | — |
-| Give the Home screen the result list, result count and loading or empty state | HomeScreen |
+| Give the Home screen the result list, result count and loading or empty state | - |
 | Mark which results have an active lottery | LotteryRepository |
-| Score each result from 0 to 100% (free requested nights 50%, preferred tags 30%, rating 20%) and sort by best match; the score is a pure function, so it is easy to unit test | Campsite, AvailabilityCalendar |
+| Calculate match scores (0-100%) based on availability, tags, and ratings, then sort results. The score is a pure function, so it is easy to unit test | Campsite, AvailabilityCalendar |
 
 ### CampsiteController
 
