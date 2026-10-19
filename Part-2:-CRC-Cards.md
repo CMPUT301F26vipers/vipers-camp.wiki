@@ -335,7 +335,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | `ReservationConfirmationScreen` | Reservation Confirmation | [ReservationController](#reservationcontroller) |
 | `MyReservationsScreen` | My Reservations | Own card |
 | `ReservationDetailsScreen` | Reservation Details (entrant and owner views) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
-| `ProfileScreen` | Profile | Own card |
+| `ProfileScreen` | Profile | `SettingsScreen`, `PolicyScreen` |
 | `MyCampsitesScreen` | My Campsites | Own card |
 | `CampsiteFormScreen` | Create / Edit Campsite | [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
 | `OwnerCampsiteDetailsScreen` | Owner Campsite Details (with QR code) | [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
