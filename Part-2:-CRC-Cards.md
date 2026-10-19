@@ -236,11 +236,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Validate and create a lottery for one or more of the owner's own campsites | Lottery, LotteryRepository, LotteryFormScreen |
-| Edit a lottery while registration is open; Reject edits and enforce a read-only state after registration closes | Lottery, LotteryFormScreen |
-| Join: check that the group size is between 1 and the campsite's maximum occupancy, then add the entry | LotteryEntry, Campsite, LotteryRepository, CampsiteDetailsScreen |
-| Leave the waiting list before the draw | LotteryRepository, CampsiteDetailsScreen |
-| Expose the active lottery state, time remaining, and available spots to the UI | Lottery, CampsiteDetailsScreen |
+| Validate and create a lottery for one or more of the owner's own campsites | Lottery, LotteryRepository |
+| Edit a lottery while registration is open; Reject edits and enforce a read-only state after registration closes | Lottery |
+| Join: check that the group size is between 1 and the campsite's maximum occupancy, then add the entry | LotteryEntry, Campsite, LotteryRepository |
+| Leave the waiting list before the draw | LotteryRepository |
+| Expose the active lottery state, time remaining, and available spots to the UI | Lottery |
 | Provide the owner a real-time waiting list with names, group sizes, join times and statuses through the UI| LotteryRepository, LotteryEntry |
 | Provide to the owner, lottery's nights, periods, number of winners, status and waiting-list count, through UI exposure| Lottery |
 
@@ -269,11 +269,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load the Reserve screen: the won lottery's campsites, their free nights, the nightly price and the total | LotteryEntry, Lottery, AvailabilityCalendar, Campsite, ReserveScreen |
-| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService, ReserveScreen, ReservationConfirmationScreen |
-| Decline a win: set the entry to DECLINED and trigger one replacement draw | LotteryEntry, LotteryDrawer, ReserveScreen |
-| Cancel (entrant) or reject with a reason (owner), then notify the entrant | ReservationRepository, NotificationService, ReservationDetailsScreen |
-| List an entrant's Active and Past reservations, and an owner's Active, Past and Cancelled ones | ReservationRepository, Reservation, MyReservationsScreen, OwnerReservationsScreen |
+| Load the Reserve screen: the won lottery's campsites, their free nights, the nightly price and the total | LotteryEntry, Lottery, AvailabilityCalendar, Campsite |
+| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService |
+| Decline a win: set the entry to DECLINED and trigger one replacement draw | LotteryEntry, LotteryDrawer |
+| Cancel (entrant) or reject with a reason (owner), then notify the entrant | ReservationRepository, NotificationService |
+| List an entrant's Active and Past reservations, and an owner's Active, Past and Cancelled ones | ReservationRepository, Reservation |
 | Let an entrant rate a completed stay | Rating, CampsiteRepository |
 
 ### CsvExporter
