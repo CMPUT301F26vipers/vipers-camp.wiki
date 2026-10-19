@@ -56,9 +56,9 @@ The cards are grouped into four layers, the same split as Model–View–Control
 | Know name (required), email and phone (optional); reject badly formatted email or phone | — |
 | Know its profile image, if any | ImageAsset |
 | Know whether the user wants notifications (on by default) | NotificationService |
-| Know whether it has admin rights (`isAdmin`, set by hand in the Firestore console) | — |
+| Know whether it has admin rights (`isAdmin`, set by hand in the Firestore console internally) | — |
 | Give the name owners see, or "Deleted user" once the profile is gone | — |
-| Track the user's current active role (Entrant or Campsite Owner) and any internal system privileges (Admin) to determine UI screen choice | - |
+| Track the user's current active role (Entrant or Campsite Owner) | - |
 
 ### Campsite
 
