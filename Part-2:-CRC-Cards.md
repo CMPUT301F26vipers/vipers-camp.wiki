@@ -147,11 +147,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load the profile for the device's user ID, or report that none exists yet (first launch) | UserProfile |
-| Create and update profiles, including the notification setting | UserProfile |
-| Look up a display name by user ID; return "Deleted user" if the profile no longer exists | UserProfile |
-| List all profiles for admins, with whether each one owns campsites | UserProfile, CampsiteRepository |
-| Hard-delete a profile | UserProfile |
+| Load the profile for the device's user ID, or report that none exists yet (first launch) | UserProfile, DeviceIdentityManager |
+| Create and update profiles, including the notification setting | UserProfile, ProfileController |
+| Look up a display name by user ID; return "Deleted user" if the profile no longer exists | UserProfile, LotteryController, ReservationController |
+| List all profiles for admins, with whether each one owns campsites | UserProfile, CampsiteRepository, AdminController |
+| Hard-delete a profile | UserProfile, DeletionService, ProfileController |
 
 ### CampsiteRepository
 
@@ -159,13 +159,13 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save new and edited campsites | Campsite |
-| Search campsites by name prefix, ignoring case and skipping removed campsites | Campsite |
-| List one owner's campsites, and list all campsites for admins | Campsite |
-| Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite |
-| Read and save the availability calendar | AvailabilityCalendar |
-| Save a rating and update the campsite's average in the same transaction | Rating, Campsite |
-| Mark a campsite as removed | Campsite |
+| Save new and edited campsites | Campsite, CampsiteController |
+| Search campsites by name prefix, ignoring case and skipping removed campsites | Campsite, CampsiteSearchController |
+| List one owner's campsites, and list all campsites for admins | Campsite, CampsiteController, AdminController, ProfileRepository |
+| Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController |
+| Read and save the availability calendar | AvailabilityCalendar, CampsiteController |
+| Save a rating and update the campsite's average in the same transaction | Rating, Campsite, ReservationController|
+| Mark a campsite as removed | Campsite, DeletionService |
 
 ### LotteryRepository
 
@@ -173,16 +173,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery |
-| Load the current user's entry for a lottery, if there is one | LotteryEntry |
-| Add an entry in a transaction that refuses duplicates, a full waiting list, and joins outside the registration period | LotteryEntry, Lottery |
-| Delete a Waiting entry | LotteryEntry |
-| Listen to a waiting list in real time | LotteryEntry |
-| Find lotteries whose registration has ended but whose draw has not run | Lottery |
-| Find Won entries whose booking period has ended | LotteryEntry, Lottery |
-| Run the draw transaction: check the draw has not already run, write every entry's status, mark the lottery Drawn and record when the draw ran | Lottery, LotteryEntry |
-| Run the replacement transaction: mark the chosen Lost entry Won, at most once per decline | LotteryEntry |
-| Mark lotteries and entries as removed | Lottery, LotteryEntry |
+| Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery, LotteryController, CampsiteController |
+| Load the current user's entry for a lottery, if there is one | LotteryEntry, LotteryController|
+| Add an entry in a transaction that refuses duplicates, a full waiting list, and joins outside the registration period | LotteryEntry, Lottery, LotteryController |
+| Delete a Waiting entry | LotteryEntry, LotteryController |
+| Listen to a waiting list in real time | LotteryEntry, LotteryController, NotificationService |
+| Find lotteries whose registration has ended but whose draw has not run | Lottery, DrawAndNotifyWorker |
+| Find Won entries whose booking period has ended | LotteryEntry, Lottery, DrawAndNotifyWorker |
+| Run the draw transaction: check the draw has not already run, write every entry's status, mark the lottery Drawn and record when the draw ran | Lottery, LotteryEntry, LotteryDrawer |
+| Run the replacement transaction: mark the chosen Lost entry Won, at most once per decline | LotteryEntry, LotteryDrawer |
+| Mark lotteries and entries as removed | Lottery, LotteryEntry, DeletionService |
 
 ### ReservationRepository
 
@@ -190,11 +190,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create a reservation in a transaction that also holds its nights and sets the entry to Reserved; fail if another winner took any of those nights first | Reservation, AvailabilityCalendar, LotteryEntry |
-| Cancel or reject a reservation in a transaction that releases its nights | Reservation, AvailabilityCalendar |
-| Load one reservation by ID | Reservation |
-| List an entrant's reservations, and the reservations for an owner's campsites | Reservation |
-| Cancel every Confirmed reservation for a campsite or a user | Reservation |
+| Create a reservation in a transaction that also holds its nights and sets the entry to Reserved; fail if another winner took any of those nights first | Reservation, AvailabilityCalendar, LotteryEntry, ReservationController |
+| Cancel or reject a reservation in a transaction that releases its nights | Reservation, AvailabilityCalendar, ReservationController |
+| Load one reservation by ID | Reservation, ReservationController |
+| List an entrant's reservations, and the reservations for an owner's campsites | Reservation, ReservationController |
+| Cancel every Confirmed reservation for a campsite or a user | Reservation, DeletionService |
 
 ### NotificationRepository
 
@@ -202,11 +202,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Write notifications, including owner broadcasts | Notification |
-| Listen to one user's inbox, newest first; mark items as read | Notification |
-| Find inbox items that have not yet been shown on the device | Notification |
-| List one owner's sent broadcasts, one row per batch with its recipient count | Notification |
-| List every notification for the admin Notification Log, newest first, one row per batch | Notification |
+| Write notifications, including owner broadcasts | Notification, NotificationService |
+| Listen to one user's inbox, newest first; mark items as read | Notification, NotificationService |
+| Find inbox items that have not yet been shown on the device | Notification, DrawAndNotifyWorker |
+| List one owner's sent broadcasts, one row per batch with its recipient count | Notification, NotificationService |
+| List every notification for the admin Notification Log, newest first, one row per batch | Notification, AdminController |
 
 ### MessageRepository
 
@@ -214,8 +214,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save a message, and listen to one reservation's thread in order | Message |
-| List all threads, most recent first, for the admin message log | Message |
+| Save a message, and listen to one reservation's thread in order | Message, MessageController |
+| List all threads, most recent first, for the admin message log | Message, AdminController |
 
 ### ImageRepository
 
@@ -223,9 +223,9 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Upload an image to Firebase Storage and record an ImageAsset for it | ImageAsset |
-| List all ImageAssets for the admin image browser | ImageAsset |
-| Delete an image from storage, together with its record | ImageAsset |
+| Upload an image to Firebase Storage and record an ImageAsset for it | ImageAsset, ProfileController, CampsiteController |
+| List all ImageAssets for the admin image browser | ImageAsset, AdminController |
+| Delete an image from storage, together with its record | ImageAsset, DeletionService, ProfileController, CampsiteController, AdminController |
 
 ---
 
