@@ -1,7 +1,7 @@
 ### Meeting 1: Update on Project Part 2
 **Date:** [2026-10-14]
 
-**Attendees:** Huan, Felix, Shail, Maazin, Ihsan, Angad
+**Attendees:** James, Felix, Shail, Maazin, Ihsan, Angad
 
 **Topics Discussed:**
 *   Clarity on the CMPUT 301 Part 2 deliverable requirements
@@ -9,7 +9,5 @@
 *   What happens if someone does not accept or reject a lottery win?
 
 **Action Items:**
-*   Finalize and push user stories on Github Issues
-*   Start working on UI Mockups, Sequence Diagram and CRC Cards, delegating them among the six team members 
-
-**Next Meeting:** [2026-10-21]
+*   Finalize and push user stories on GitHub Issues
+*   Start working on UI Mockups, Storyboard Sequences and CRC Cards, delegating them among the six team members

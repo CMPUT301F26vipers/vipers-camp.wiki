@@ -4,6 +4,8 @@
 <summary><b>Team Meeting Summaries</b></summary>
 
 - [[TA Meeting 1|TA-Meeting-1:-Update-on-Project-Part-2]]
+- [[Team Meeting 1|Team-Meeting-1:-Backlog-and-Planning]]
+- [[Team Meeting 2|Team-Meeting-2:-UI,-Storyboards-and-CRC-Cards]]
 
 </details>
 
