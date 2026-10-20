@@ -22,4 +22,5 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 
 ## Stories without their own screen
 - US 02.05.01a and 02.05.01b (the random draw, which starts automatically when registration closes) and T-12 (the replacement draw) run in the background. Their results appear on the Waiting List (O11) and in Notifications (E10).
+- Each screen's code (E07c, E15d, …) matches the name of the screen on the design canvas.
 - US 01.09.01 (device identity) has no screen of its own; it's why the Welcome screen (E01) asks for no password.
