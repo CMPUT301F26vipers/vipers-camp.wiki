@@ -238,7 +238,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Get a stable ID for this device that stays the same across restarts | — |
-| At launch, open the first-launch profile screen if there is no profile, and Home if there is one | ProfileRepository, MainActivity, OnboardingScreen, HomeScreen |
+| At launch, open the first-launch profile screen if there is no profile, and Home if there is one | ProfileRepository, MainActivity, WelcomeScreen, HomeScreen |
 | Give every other class the current user's ID and profile | UserProfile |
 | Treat the device as new once its profile has been deleted | DeletionService |
 
@@ -264,8 +264,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Upload, replace or remove the promo image; keep the other fields if the upload fails | ImageRepository, CampsiteFormScreen |
 | Look up the address with Android's Geocoder (up to 5 places) and save the chosen coordinates | Campsite, CampsiteFormScreen |
 | Load and save availability (date ranges and single nights) | AvailabilityCalendar, CampsiteRepository, AvailabilityScreen |
-| Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite, OwnerCampsiteDetailsScreen |
-| Load the owner's view of a campsite with its lotteries and reservations | CampsiteRepository, LotteryRepository, ReservationRepository, OwnerCampsiteDetailsScreen |
+| Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite, OwnerCampsiteScreen |
+| Load the owner's view of a campsite with its lotteries and reservations | CampsiteRepository, LotteryRepository, ReservationRepository, OwnerCampsiteScreen |
 
 ### LotteryController
 
@@ -311,7 +311,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Load the Reserve screen: the won lottery's campsites, their free nights, the nightly price and the total | LotteryEntry, Lottery, AvailabilityCalendar, Campsite, ReserveScreen |
-| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService, ReserveScreen, ReservationConfirmationScreen |
+| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService, ReserveScreen, ReservationConfirmedScreen |
 | Decline a win: set the entry to DECLINED and trigger one replacement draw | LotteryEntry, LotteryDrawer, ReserveScreen |
 | Cancel (entrant) or reject with a reason (owner), then notify the entrant | ReservationRepository, NotificationService, ReservationDetailsScreen |
 | List an entrant's Active and Past reservations, and an owner's Active, Past and Cancelled ones | ReservationRepository, Reservation, MyReservationsScreen, OwnerReservationsScreen |
