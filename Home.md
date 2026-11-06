@@ -44,5 +44,6 @@
 <summary><b>Project Part 3</b></summary>
 
 - [[Weekly Breakdown|Part-3:-Weekly-Breakdown]]
+- [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]]
 
 </details>
