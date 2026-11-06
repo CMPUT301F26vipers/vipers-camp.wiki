@@ -39,3 +39,10 @@
 - [[Part 2 Feedback Review|Part-2:-Feedback-Review]]
 
 </details>
+
+<details>
+<summary><b>Project Part 3</b></summary>
+
+- [[Weekly Breakdown|Part-3:-Weekly-Breakdown]]
+
+</details>
