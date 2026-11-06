@@ -368,7 +368,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Load the Reserve screen: the won lottery's campsites, their free nights, the nightly price and the total | LotteryEntry, Lottery, AvailabilityCalendar, Campsite, LotteryRepository, CampsiteRepository, ReserveScreen |
-| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation and send the confirmation | ReservationRepository, Reservation, NotificationService, ReserveScreen, ReservationConfirmedScreen |
+| Reserve: check that the win is usable, the group size fits and the rules were accepted, then create the reservation, show the confirmation dialog and send the confirmation notice | ReservationRepository, Reservation, NotificationService, ReserveScreen |
 | Decline a win: set the entry to DECLINED and trigger one replacement draw | LotteryEntry, LotteryRepository, LotteryDrawer, ReserveScreen |
 
 ### ReservationController
@@ -485,7 +485,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E05, E05b, E07, E07b | `CampsiteDetailsScreen` | Campsite Details (No Lottery, Joined, Not Selected) | [CampsiteDetailsController](#campsitedetailscontroller), [HomeScreen](#homescreen), [MainActivity](#mainactivity), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
 | E10 | `NotificationsScreen` | Notifications | Own card |
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
-| E13 | `ReservationConfirmedScreen` | Reservation Confirmed | [ReserveController](#reservecontroller) |
+| E13 | `ReserveScreen` (shown as `ReservationConfirmationDialog`) | Reservation Confirmed | [ReserveController](#reservecontroller) |
 | E14, E14b | `MyReservationsScreen` | My Reservations (Past) | Own card |
 | E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller), [ReservationDetailsController](#reservationdetailscontroller) |
 | E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen) |
@@ -511,7 +511,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | A09 | `LogsScreen` | Logs (Notification Log and Message Log tabs) | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
 | A09b | `MessageLogConversationScreen` | Message Log Conversation | [AdminController](#admincontroller) |
 
-**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b) and Remove Image (A08).
+**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b) and Remove Image (A08).
 
 ### MainActivity
 
