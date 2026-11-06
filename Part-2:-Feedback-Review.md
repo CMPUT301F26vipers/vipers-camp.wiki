@@ -42,7 +42,7 @@ Every link in the CRC contents now points to a card.
 ### 3. Issue relationships (suggestion)
 > *Feedback:* consider setting blocked by / blocking, or parent / child, relationships between issues.
 
-**What we did:** at Team Meeting 4 we decided the order to build features in, building shared pieces (models, repositories, navigation) first. We have not set GitHub issue relationships yet; we plan to add them to the remaining stories after the half-way checkpoint, starting with the ones that depend on the draw (02.05.01b, 01.04.03).
+**What we did:** at Team Meeting 4 we decided the order to build features in, building shared pieces (models, repositories, navigation) first. We have now also set GitHub "blocked by" links on the remaining stories, so the order shows on each issue. For example, 02.05.01b ([#21](https://github.com/CMPUT301F26vipers/vipers-camp/issues/21)) is blocked by the draw ([#20](https://github.com/CMPUT301F26vipers/vipers-camp/issues/20)), and 01.06.01 ([#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64)) and 01.07.01 ([#66](https://github.com/CMPUT301F26vipers/vipers-camp/issues/66)) are blocked by Reserve Chosen Nights ([#70](https://github.com/CMPUT301F26vipers/vipers-camp/issues/70)).
 
 ---
 
