@@ -8,7 +8,7 @@
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
 - **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository)
-- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
+- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
 - **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
 ---
@@ -165,7 +165,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Save new and edited campsites | Campsite, CampsiteController |
 | Search campsites by name prefix, ignoring case and skipping removed campsites | Campsite, CampsiteSearchController |
 | List one owner's campsites, and list all campsites for admins | Campsite, MyCampsitesScreen, AdminController, ProfileRepository |
-| Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController |
+| Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
 | Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
 | Save a rating and update the campsite's average in the same transaction | Rating, Campsite, ReservationController|
 | Mark a campsite as removed | Campsite, DeletionService |
@@ -196,7 +196,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Create a reservation in a transaction that also holds its nights and sets the entry to Reserved; fail if another winner took any of those nights first | Reservation, AvailabilityCalendar, LotteryEntry, ReserveController |
 | Cancel or reject a reservation in a transaction that releases its nights | Reservation, AvailabilityCalendar, ReservationController, OwnerReservationDetailsController |
-| Load one reservation by ID | Reservation, ReservationController, OwnerReservationDetailsController |
+| Load one reservation by ID | Reservation, ReservationController, OwnerReservationDetailsController, ReservationDetailsController |
 | List an entrant's reservations, and the reservations for an owner's campsites | Reservation, ReservationController |
 | Cancel every Confirmed reservation for a campsite or a user | Reservation, DeletionService |
 
@@ -391,6 +391,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Reject the reservation with a reason, then notify the entrant | ReservationRepository, NotificationService, OwnerReservationDetailsScreen |
 | Open the message thread with the entrant | MessagesScreen |
 
+### ReservationDetailsController
+
+*Handles the entrant's view of one of their reservations (E15), opened from the confirmation notice or My Reservations (US 01.05.01).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load one reservation by ID, but only if it belongs to this device's user | Reservation, ReservationRepository, DeviceIdentityManager, ReservationDetailsScreen |
+| Load the reservation's campsite for its name, address and photo | Campsite, CampsiteRepository, ReservationDetailsScreen |
+| Give the screen the dates, group size, total price and reservation number, or an error if loading failed | Reservation, ReservationDetailsScreen |
+
 ### CsvExporter
 
 *Turns a reservation into a CSV file the user can keep outside the app.*
@@ -477,7 +487,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
 | E13 | `ReservationConfirmedScreen` | Reservation Confirmed | [ReserveController](#reservecontroller) |
 | E14, E14b | `MyReservationsScreen` | My Reservations (Past) | Own card |
-| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
+| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller), [ReservationDetailsController](#reservationdetailscontroller) |
 | E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen) |
 | E18, E18b | `ProfileScreen` | Profile (Saved) | Own card |
 | E20, E20b | `SettingsScreen` | Settings (Notifications Off) | [ProfileController](#profilecontroller), [ProfileScreen](#profilescreen) |
@@ -544,7 +554,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 
 | Responsibilities | Collaborators |
 |---|---|
-| List the user's own campsites with location and lottery status, or an empty state with an Add Campsite prompt; its `MyCampsitesViewModel` loads them | CampsiteRepository, Campsite |
+| List the user's own campsites with location and lottery status, or an empty state with an Add Campsite prompt; its `MyCampsitesController` loads them | CampsiteRepository, Campsite |
 | Open the Add Campsite form from the + button | CampsiteFormScreen |
 | Open a campsite's owner view when it is tapped | OwnerCampsiteScreen |
 | Open the owner's Reservations list and Sent notifications list from the buttons at the top | OwnerReservationsScreen, SentNotificationsScreen |
