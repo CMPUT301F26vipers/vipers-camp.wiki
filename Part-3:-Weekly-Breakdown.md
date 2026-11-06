@@ -7,6 +7,7 @@ What the team, and each member, did in each week of Project Part 3 (the half-way
 - [Week 1 (Oct 20 – 26): Planning](#week-1-oct-20--26-planning)
 - [Week 2 (Oct 27 – Nov 2): Project Setup](#week-2-oct-27--nov-2-project-setup)
 - [Week 3 (Nov 3 – 6): Building the Stories](#week-3-nov-3--6-building-the-stories)
+- [Missed work and what we learned](#missed-work-and-what-we-learned)
 - [Where things stand](#where-things-stand)
 
 ---
@@ -31,11 +32,18 @@ What the team, and each member, did in each week of Project Part 3 (the half-way
 - Split the milestone's issues equally between the six members (16–21 story points each) and assigned them on GitHub.
 - Ordered the stories into dependency waves, so a story is only started once the stories it builds on are done.
 
-**Each member:** everyone took part in planning and was assigned their issues. No code was written this week because of midterms.
+**Each member**
 
-| Planned | Done | Carried over |
-|---|---|---|
-| Plan Part 3 and assign issues | ✅ All issues assigned | Coding starts in Week 2 |
+| Member | Planned | Done | Not done |
+|---|---|---|---|
+| Maazin | Help plan Part 3; take the project setup issues | ✅ Planning done; took #82, #83 | — |
+| James | Help plan Part 3 | ✅ Planning done; issues assigned | — |
+| Felix | Help plan Part 3 | ✅ Planning done; issues assigned | — |
+| Shail | Help plan Part 3 | ✅ Planning done; issues assigned | — |
+| Angad | Help plan Part 3 | ✅ Planning done; issues assigned | — |
+| Ihsan | Help plan Part 3 | ✅ Planning done; issues assigned | — |
+
+No code was planned this week. Everyone had midterms, so the week was used only for planning.
 
 ---
 
@@ -55,12 +63,18 @@ Set up the project base that the rest of the team builds on:
 ### Shail (Shail2597)
 - [#81](https://github.com/CMPUT301F26vipers/vipers-camp/pull/81) Created the Android Studio project.
 
-### Everyone else
-No code merged this week because of midterms.
+### Each member
 
-| Planned | Done | Carried over |
-|---|---|---|
-| Project, Firebase, navigation, data model | ✅ All merged by Nov 2 | — |
+| Member | Planned | Done | Not done |
+|---|---|---|---|
+| Maazin | Project setup (#82), data model and repositories (#83), navigation (T-02, #69) | ✅ All three merged (#84, #85, #86) | — |
+| James | Test and KDoc templates for the team | ✅ Templates written | — |
+| Felix | No planned work this week (midterms) | — | — |
+| Shail | Create the Android Studio project | ✅ Merged (#81) | — |
+| Angad | No planned work this week (midterms) | — | — |
+| Ihsan | No planned work this week (midterms) | — | — |
+
+Most stories need the data model and navigation, so only the setup work was planned for this week. Everyone else started their stories in Week 3, once the setup was merged.
 
 ---
 
@@ -72,6 +86,19 @@ No code merged this week because of midterms.
 - Every story had its own branch and a pull request naming the issue it closes. Before merging, each PR was reviewed against the issue's acceptance criteria, the mockups and the CRC cards.
 - Each story came with unit tests for its model and controller classes, and intent tests with realistic data.
 - Met the TA for a status check (Team Meeting 5) and went over what's left for the checkpoint and the demo.
+
+**Each member: planned vs. done**
+
+| Member | Planned (half-way stories) | Done | Not done |
+|---|---|---|---|
+| Maazin | 01.09.01, T-01, 02.01.01, 02.01.02a, 02.09.01 | ✅ All 5 merged | — (#64 was planned for after the checkpoint) |
+| James | 01.01.01, 01.01.04, 01.01.05, 02.01.04, T-09, T-10, 01.04.01 | ✅ All 7 merged | — |
+| Felix | 02.01.03, T-11, T-13, 01.03.01, 01.03.02, 01.04.03, 02.07.01 | ✅ All 7 merged | — |
+| Shail | 02.04.01, 02.04.03, 02.04.04, 02.04.05, 02.05.01a | ✅ All 5 merged | — (#21 was planned for after the checkpoint) |
+| Angad | 03.11.01, 01.07.03, 03.04.01, 01.02.01, 02.04.07, 01.01.06, 01.02.02 | ✅ All 7 merged | — |
+| Ihsan | 02.03.01, 01.01.02, 01.01.03, T-03, 01.05.01 | ✅ 4 of 5 merged | 01.05.01 ([#62](https://github.com/CMPUT301F26vipers/vipers-camp/issues/62)): PR [#123](https://github.com/CMPUT301F26vipers/vipers-camp/pull/123) still in review |
+
+The details of each member's work are below.
 
 ### Maazin (Maazin2007) · 16 points
 Profiles, campsite registration and the owner's waiting list.
@@ -135,6 +162,15 @@ Owner campsites, filters and reserving nights.
 | All 41 milestone issues | ✅ 37 closed | [#62](https://github.com/CMPUT301F26vipers/vipers-camp/issues/62) in review; [#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64) and [#21](https://github.com/CMPUT301F26vipers/vipers-camp/issues/21) move to after the checkpoint |
 
 ---
+
+## Missed work and what we learned
+
+| What was missed | Why | What got in the way | Next time |
+|---|---|---|---|
+| No story code in Weeks 1 and 2 (only setup) | Midterms, and every story needed the data model and navigation first | All six members had midterms in the same two weeks; the stories were blocked on the setup | Set up the shared base right after planning, before exams, and start the smaller stories that don't depend on it |
+| 01.05.01 Receive Reservation Confirmation ([#62](https://github.com/CMPUT301F26vipers/vipers-camp/issues/62)) | It is one of the last stories in the build order (wave 9) | It depends on Reserve Chosen Nights (T-03), which was only merged on Nov 6, so PR [#123](https://github.com/CMPUT301F26vipers/vipers-camp/pull/123) is still in review | Start the long chains of dependent stories first, and set blocked-by links on GitHub so they're easy to see |
+| 01.06.01 View My Active Reservations ([#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64)) | Moved to after the half-way checkpoint | It needs reservations, which only came at the end of Week 3 | Plan it early in the next sprint, now that reservations exist |
+| Most PRs were merged in the last three days | Coding started late (see above) | Many PRs waited on review and on merges from main at the same time | Merge smaller PRs earlier, and spread the work across the whole sprint |
 
 ## Where things stand
 
