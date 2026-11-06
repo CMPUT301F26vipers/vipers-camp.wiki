@@ -6,6 +6,9 @@
 - [[TA Meeting 1|TA-Meeting-1:-Update-on-Project-Part-2]]
 - [[Team Meeting 1|Team-Meeting-1:-Backlog-and-Planning]]
 - [[Team Meeting 2|Team-Meeting-2:-UI,-Storyboards-and-CRC-Cards]]
+- [[Team Meeting 3|Team-Meeting-3:-Part-3-Kickoff-with-TA]]
+- [[Team Meeting 4|Team-Meeting-4:-Progress-Check-and-Issue-Assignment]]
+- [[Team Meeting 5|Team-Meeting-5:-Status-and-Half-Way-Checkpoint]]
 
 </details>
 
