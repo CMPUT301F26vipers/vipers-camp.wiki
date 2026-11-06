@@ -242,6 +242,19 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Give every other class the current user's ID and profile | UserProfile |
 | Treat the device as new once its profile has been deleted | DeletionService |
 
+### ProfileController
+
+*Loads, creates, edits and saves the current user's profile, which is tied to this device's ID. Used by Welcome, Profile and Settings.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the profile for this device's ID, or show Welcome if there isn't one yet | DeviceIdentityManager, ProfileRepository, UserProfile |
+| Check the name, email and phone, and keep an error next to each field that is wrong | UserProfile |
+| Create the profile from Welcome, and save edits from Profile ("Profile saved") | ProfileRepository |
+| Turn notifications on or off from Settings | ProfileRepository, UserProfile |
+| Change or remove the profile photo | ImageRepository |
+| Delete the profile after the user confirms | DeletionService |
+
 ### CampsiteSearchController
 
 *Turns the entrant's search text and filters into a ranked list of campsites.*
@@ -350,6 +363,19 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Send a message on a reservation the sender belongs to (the owner, or the entrant if two-way messaging is built); reject empty messages | Message, Reservation, MessageRepository |
 | Ask for a NEW_MESSAGE notification to the other side | NotificationService |
 | Give admins read-only access to every thread | MessageRepository |
+
+### AdminController
+
+*Gives admins the browse screens: campsites, profiles, images and the notification and message logs.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| List all campsites, with each owner's current name | CampsiteRepository, ProfileRepository |
+| List all profiles, with whether each one owns campsites | ProfileRepository, CampsiteRepository |
+| List all uploaded images | ImageRepository |
+| Show the notification log (one row per batch) and the message log | NotificationRepository, MessageRepository |
+| Remove a campsite, profile, policy-violating owner or image | DeletionService |
+| Show these screens only to profiles with admin rights | UserProfile, MainActivity |
 
 ### DeletionService
 
