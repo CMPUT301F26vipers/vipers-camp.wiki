@@ -28,7 +28,8 @@ What the team, and each member, did in each week of Project Part 3 (the half-way
 **Team**
 - Went over the Part 3 requirements and deadlines with the TA, and read through our Part 2 feedback (see [[Part 2 Feedback Review|Part-2:-Feedback-Review]]).
 - Chose the stories for the *Halfway Checkpoint* milestone, about half of the backlog.
-- Split the milestone's issues equally between the six members and assigned them on GitHub.
+- Split the milestone's issues equally between the six members (16–21 story points each) and assigned them on GitHub.
+- Ordered the stories into dependency waves, so a story is only started once the stories it builds on are done.
 
 **Each member:** everyone took part in planning and was assigned their issues. No code was written this week because of midterms.
 
@@ -72,15 +73,17 @@ No code merged this week because of midterms.
 - Each story came with unit tests for its model and controller classes, and intent tests with realistic data.
 - Met the TA for a status check (Team Meeting 5) and went over what's left for the checkpoint and the demo.
 
-### Maazin (Maazin2007)
-Profiles, campsite registration and the owner's waiting list. Also reviewed pull requests for the team.
+### Maazin (Maazin2007) · 16 points
+Profiles, campsite registration and the owner's waiting list.
 - [#90](https://github.com/CMPUT301F26vipers/vipers-camp/pull/90) Register a campsite (02.01.01, [#52](https://github.com/CMPUT301F26vipers/vipers-camp/issues/52))
 - [#91](https://github.com/CMPUT301F26vipers/vipers-camp/pull/91) Enter campsite details (02.01.02a, [#55](https://github.com/CMPUT301F26vipers/vipers-camp/issues/55))
 - [#95](https://github.com/CMPUT301F26vipers/vipers-camp/pull/95) Create a profile on first launch and identify the user by device (T-01, 01.09.01, [#38](https://github.com/CMPUT301F26vipers/vipers-camp/issues/38), [#68](https://github.com/CMPUT301F26vipers/vipers-camp/issues/68))
 - [#115](https://github.com/CMPUT301F26vipers/vipers-camp/pull/115) View the entrants on a lottery's waiting list, updating live (02.09.01, [#28](https://github.com/CMPUT301F26vipers/vipers-camp/issues/28))
+- After the half-way checkpoint: View my active reservations (01.06.01, [#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64))
 
-### HuanZhang2006
+### James (HuanZhang2006) · 21 points
 Searching campsites, campsite details and availability.
+- Wrote the test and KDoc templates the team uses
 - [#87](https://github.com/CMPUT301F26vipers/vipers-camp/pull/87) Search campsites from Home (01.01.01, [#4](https://github.com/CMPUT301F26vipers/vipers-camp/issues/4))
 - [#89](https://github.com/CMPUT301F26vipers/vipers-camp/pull/89) Summary card for each campsite in the results (01.01.04, [#7](https://github.com/CMPUT301F26vipers/vipers-camp/issues/7))
 - [#98](https://github.com/CMPUT301F26vipers/vipers-camp/pull/98) View my campsite's details from My Campsites (02.01.04, [#35](https://github.com/CMPUT301F26vipers/vipers-camp/issues/35))
@@ -90,7 +93,7 @@ Searching campsites, campsite details and availability.
 - [#110](https://github.com/CMPUT301F26vipers/vipers-camp/pull/110) Close a date range while keeping booked nights open (T-10 follow-up)
 - [#116](https://github.com/CMPUT301F26vipers/vipers-camp/pull/116) View available dates after winning (01.04.01, [#53](https://github.com/CMPUT301F26vipers/vipers-camp/issues/53))
 
-### spectrian
+### Felix (spectrian) · 19 points
 Editing campsites, owner reservations and notifications.
 - [#100](https://github.com/CMPUT301F26vipers/vipers-camp/pull/100) Edit campsite details (02.01.03, [#32](https://github.com/CMPUT301F26vipers/vipers-camp/issues/32))
 - [#101](https://github.com/CMPUT301F26vipers/vipers-camp/pull/101) Owner's active reservations (02.07.01, [#23](https://github.com/CMPUT301F26vipers/vipers-camp/issues/23))
@@ -100,7 +103,7 @@ Editing campsites, owner reservations and notifications.
 - [#120](https://github.com/CMPUT301F26vipers/vipers-camp/pull/120) Notify an entrant who loses the lottery (01.03.02, [#51](https://github.com/CMPUT301F26vipers/vipers-camp/issues/51))
 - [#121](https://github.com/CMPUT301F26vipers/vipers-camp/pull/121) Decline a reservation after winning (01.04.03, [#61](https://github.com/CMPUT301F26vipers/vipers-camp/issues/61))
 
-### AngadChahal21
+### Angad (AngadChahal21) · 18 points
 Admin features, editing profiles, and joining or leaving waiting lists.
 - [#93](https://github.com/CMPUT301F26vipers/vipers-camp/pull/93) Use the admin profile as an entrant or owner (03.11.01, [#59](https://github.com/CMPUT301F26vipers/vipers-camp/issues/59))
 - [#94](https://github.com/CMPUT301F26vipers/vipers-camp/pull/94) Edit profile information (01.07.03, [#30](https://github.com/CMPUT301F26vipers/vipers-camp/issues/30))
@@ -110,17 +113,18 @@ Admin features, editing profiles, and joining or leaving waiting lists.
 - [#117](https://github.com/CMPUT301F26vipers/vipers-camp/pull/117) Join an active lottery from campsite details (01.01.06, [#10](https://github.com/CMPUT301F26vipers/vipers-camp/issues/10))
 - [#118](https://github.com/CMPUT301F26vipers/vipers-camp/pull/118) Leave a lottery's waiting list (01.02.02, [#14](https://github.com/CMPUT301F26vipers/vipers-camp/issues/14))
 
-### Shail (Shail2597)
+### Shail (Shail2597) · 18 points
 Creating lotteries and running the draw.
 - [#92](https://github.com/CMPUT301F26vipers/vipers-camp/pull/92) Create a lottery (02.04.01, [#41](https://github.com/CMPUT301F26vipers/vipers-camp/issues/41))
 - [#99](https://github.com/CMPUT301F26vipers/vipers-camp/pull/99) Set the registration period (02.04.03, [#44](https://github.com/CMPUT301F26vipers/vipers-camp/issues/44))
 - [#104](https://github.com/CMPUT301F26vipers/vipers-camp/pull/104) Set the booking period (02.04.04, [#45](https://github.com/CMPUT301F26vipers/vipers-camp/issues/45))
 - [#105](https://github.com/CMPUT301F26vipers/vipers-camp/pull/105) Set the number of winners (02.04.05, [#47](https://github.com/CMPUT301F26vipers/vipers-camp/issues/47))
 - [#112](https://github.com/CMPUT301F26vipers/vipers-camp/pull/112) Randomly draw the lottery winners (02.05.01a, [#20](https://github.com/CMPUT301F26vipers/vipers-camp/issues/20))
+- After the half-way checkpoint: Start the draw automatically (02.05.01b, [#21](https://github.com/CMPUT301F26vipers/vipers-camp/issues/21))
 
-### Ihsan-A14
+### Ihsan (Ihsan-A14) · 17 points
 Owner campsites, filters and reserving nights.
-- [#88](https://github.com/CMPUT301F26vipers/vipers-camp/pull/88) View my campsites (02.03.01)
+- [#88](https://github.com/CMPUT301F26vipers/vipers-camp/pull/88) View my campsites (02.03.01, [#39](https://github.com/CMPUT301F26vipers/vipers-camp/issues/39))
 - [#111](https://github.com/CMPUT301F26vipers/vipers-camp/pull/111) Filter campsites (01.01.02, [#5](https://github.com/CMPUT301F26vipers/vipers-camp/issues/5))
 - [#114](https://github.com/CMPUT301F26vipers/vipers-camp/pull/114) View filtered campsites (01.01.03, [#6](https://github.com/CMPUT301F26vipers/vipers-camp/issues/6))
 - [#122](https://github.com/CMPUT301F26vipers/vipers-camp/pull/122) Reserve the chosen nights (T-03, [#70](https://github.com/CMPUT301F26vipers/vipers-camp/issues/70))
@@ -128,7 +132,7 @@ Owner campsites, filters and reserving nights.
 
 | Planned | Done | Carried over |
 |---|---|---|
-| All 41 milestone issues | ✅ 37 closed | 4 still open, including [#62](https://github.com/CMPUT301F26vipers/vipers-camp/issues/62) (PR in review) and [#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64) |
+| All 41 milestone issues | ✅ 37 closed | [#62](https://github.com/CMPUT301F26vipers/vipers-camp/issues/62) in review; [#64](https://github.com/CMPUT301F26vipers/vipers-camp/issues/64) and [#21](https://github.com/CMPUT301F26vipers/vipers-camp/issues/21) move to after the checkpoint |
 
 ---
 
