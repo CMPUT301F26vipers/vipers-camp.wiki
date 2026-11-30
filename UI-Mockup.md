@@ -17,8 +17,11 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ## Campsite Owner · Lotteries and Reservations (O08–O16)
 ![Owner lotteries and reservations](images/UI-Mockups-5-Owner-Lotteries-and-Reservations.png)
 
-## Admin (A00–A09)
+## Admin (A00–A10)
 ![Admin screens](images/UI-Mockups-6-Admin.png)
+
+### Admin · Remove Campsite Ratings (A10)
+When an admin views a campsite's details screen, each rating is displayed in the ratings section with the entrant's name, stars, date, and a "Remove" button. Tapping "Remove" prompts a confirmation dialog before removing the rating and adjusting the campsite's average.
 
 ## Stories without their own screen
 - US 02.05.01a and 02.05.01b (the random draw, which starts automatically when registration closes) and T-12 (the replacement draw) run in the background. Their results appear on the Waiting List (O11) and in Notifications (E10).

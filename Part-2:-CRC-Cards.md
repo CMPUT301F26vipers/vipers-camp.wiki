@@ -170,6 +170,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
 | Mark a campsite as removed | Campsite, DeletionService |
 | Save and load reviews for a campsite | Campsite, Rating, CampsiteDetailsController |
+| Remove a rating, updating the average in the same transaction | Rating, RatingRepository, CampsiteDetailsController |
 
 ### RatingRepository
 
@@ -179,6 +180,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Load an entrant's rating for a campsite, or all ratings and reviews for a campsite | Rating, RateCampsiteController, CampsiteDetailsController |
 | Save or replace an entrant's rating (1–5 stars) and optional review text using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
+| Remove a rating, updating ratingSum and ratingCount in the same transaction | Rating, Campsite, CampsiteDetailsController |
 
 ### LotteryRepository
 
@@ -290,6 +292,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Find the campsite's lottery that is open for registration, with its deadline | Lottery, LotteryRepository, CampsiteDetailsScreen |
 | Tell whether this entrant has joined, whether the waiting list is full and whether they can join (not their own campsite, not drawn yet); Join opens the lottery's details | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
 | Load entrant reviews for the campsite, sorted newest first, showing author name, stars, date, and text while excluding removed reviews (US 01.13.02) | Rating, RatingRepository, ProfileRepository, CampsiteDetailsScreen |
+| Remove a rating as an admin, updating the average in a transaction (US 03.09.01) | Rating, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
 
 ### CampsiteController
 
@@ -477,6 +480,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | List all images | ImageRepository, BrowseImagesScreen |
 | Show the notification log and the message log, newest first, and one conversation | NotificationRepository, MessageRepository, LogsScreen, MessageLogConversationScreen |
 | Remove a campsite, a profile or an image after a confirmation | DeletionService |
+| Remove a rating, updating the average after a confirmation | DeletionService, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
 
 ### DeletionService
 
@@ -488,6 +492,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Remove a campsite: mark the campsite and its lotteries removed, delete its image, cancel its active reservations and notify those entrants | CampsiteRepository, LotteryRepository, ReservationRepository, NotificationService |
 | Remove a policy-violating owner: their profile plus all of their campsites | ProfileRepository, CampsiteRepository |
 | Remove one image, leaving a placeholder or the default avatar | ImageRepository |
+| Remove a rating, updating the average in a transaction | RatingRepository, CampsiteRepository |
 | Let only admins remove other users' data; an admin cannot remove their own profile from the admin screens | UserProfile |
 
 ---
@@ -503,7 +508,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E01 | `WelcomeScreen` | Welcome | [DeviceIdentityManager](#deviceidentitymanager), [MainActivity](#mainactivity), [ProfileController](#profilecontroller) |
 | E02, E02b, E02c, A00 | `HomeScreen` | Home (Searching, No Results, Admin View) | Own card |
 | E04 | — | Scan QR Code: the Google code scanner's own screen, so no class of ours; `MainActivity` starts it | — |
-| E05, E05b, E07, E07b | `CampsiteDetailsScreen` | Campsite Details (No Lottery, Joined, Not Selected) | [CampsiteDetailsController](#campsitedetailscontroller), [HomeScreen](#homescreen), [MainActivity](#mainactivity), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
+| E05, E05b, E07, E07b, A10 | `CampsiteDetailsScreen` | Campsite Details (No Lottery, Joined, Not Selected, Admin Ratings View) | [CampsiteDetailsController](#campsitedetailscontroller), [AdminController](#admincontroller), [HomeScreen](#homescreen), [MainActivity](#mainactivity), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
 | E10 | `NotificationsScreen` | Notifications | Own card |
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
 | E13 | `ReserveScreen` (shown as `ReservationConfirmationDialog`) | Reservation Confirmed | [ReserveController](#reservecontroller) |
@@ -532,7 +537,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | A09 | `LogsScreen` | Logs (Notification Log and Message Log tabs) | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
 | A09b | `MessageLogConversationScreen` | Message Log Conversation | [AdminController](#admincontroller) |
 
-**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b) and Remove Image (A08).
+**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b), Remove Image (A08) and Remove Rating (A10).
 
 ### MainActivity
 
