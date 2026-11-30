@@ -38,8 +38,21 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ## Campsite Owner · Campsite Management (O01–O07)
 ![Owner campsite management](images/UI-Mockups-4-Owner-Campsite-Management.png)
 
+### Screen Updates & Part 4 Features (O01–O07)
+- **O04 (Owner Campsite Screen):**
+  - **Full Promo Photo:** Renders the full campsite promo photo at the top (`FullPhoto`, US 02.01.02b), falling back to a nature placeholder when none is set.
+  - **Open in Maps (`CampsiteMapButton`):** An "Open in Maps" button appears in the location section when the campsite has saved coordinates (US 02.01.02c, T-04). Tapping launches external maps; Android Back returns to O04.
+
 ## Campsite Owner · Lotteries and Reservations (O08–O16)
 ![Owner lotteries and reservations](images/UI-Mockups-5-Owner-Lotteries-and-Reservations.png)
+
+### Screen Updates & Part 4 Features (O08–O16)
+- **O08 & O10 (Create Lottery & Edit Lottery):**
+  - **Owned Campsites Only (US 02.04.02):** Multi-campsite lotteries only permit selection from campsites owned by the current owner. Other owners' campsites are excluded from the picker and validated on save.
+- **O09 (Lottery Details Screen):**
+  - **Draw Now Action (US 02.05.01a):** An owner can run the draw early before registration deadline. A "Draw Now" button is available while registration is open and the lottery has not yet been drawn.
+  - **Draw Confirmation Dialog:** Tapping "Draw Now" displays a "Draw Now?" confirmation dialog warning that registration will close and winners will be picked immediately.
+  - **Post-Draw Summary Banner:** Once drawn, the screen updates with a result line (e.g. "Draw done: 2 of 3 entrants won") and unlocks the Waiting List (O11) and notification broadcast actions (O12).
 
 ## Admin (A00–A10)
 ![Admin screens](images/UI-Mockups-6-Admin.png)
