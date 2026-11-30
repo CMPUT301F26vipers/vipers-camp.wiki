@@ -7,7 +7,7 @@
 ### Contents
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
-- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository)
+- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository) · [PhotoReader](#photoreader)
 - **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
 - **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
@@ -235,13 +235,22 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ImageRepository
 
-*Uploads and deletes images in Firebase Storage, and keeps a record of each one.*
+*Saves and deletes Base64 images in the Firestore images collection, and keeps a record of each ImageAsset (US 02.01.02b, US 01.08.02).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Upload an image to Firebase Storage and record an ImageAsset for it | ImageAsset, ProfileController, CampsiteController |
+| Save a photo as Base64 JPEG in a Firestore document, returning its ID | ImageAsset, PhotoReader, CampsiteController, ProfileController |
+| Read an image's Base64 data by ID with in-memory caching | ImageAsset, CampsiteController, ProfileController |
 | List all ImageAssets for the admin image browser | ImageAsset, AdminController |
-| Delete an image from storage, together with its record | ImageAsset, DeletionService, ProfileController, CampsiteController, AdminController |
+| Delete an image document from Firestore, together with its record | ImageAsset, DeletionService, ProfileController, CampsiteController, AdminController |
+
+### PhotoReader
+
+*Reads a photo picked from the device and compresses it into a small JPEG that fits in a Firestore document (US 02.01.02b).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Read a picked photo from content URI and shrink it to at most maxBytes JPEG data | ImageAsset, CampsiteController, ProfileController |
 
 ---
 
@@ -301,7 +310,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Validate and save a new or edited campsite; only its owner can edit it | Campsite, CampsiteRepository, CampsiteFormScreen |
-| Upload, replace or remove the promo image; keep the other fields if the upload fails | ImageRepository, CampsiteFormScreen |
+| Pick and compress a promo photo using PhotoReader, upload it to ImageRepository as an ImageAsset, or delete/replace an existing photo while preserving form fields | ImageRepository, PhotoReader, ImageAsset, CampsiteFormScreen |
 | Look up the address with Android's Geocoder (up to 5 places) and save the chosen coordinates | Campsite, CampsiteFormScreen |
 | Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite, OwnerCampsiteScreen |
 
