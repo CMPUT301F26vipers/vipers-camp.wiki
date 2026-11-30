@@ -481,6 +481,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Show the notification log and the message log, newest first, and one conversation | NotificationRepository, MessageRepository, LogsScreen, MessageLogConversationScreen |
 | Remove a campsite, a profile or an image after a confirmation | DeletionService |
 | Remove a rating, updating the average after a confirmation | DeletionService, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
+| Remove a review after a confirmation | DeletionService, RatingRepository, CampsiteDetailsScreen |
 
 ### DeletionService
 
@@ -493,6 +494,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Remove a policy-violating owner: their profile plus all of their campsites | ProfileRepository, CampsiteRepository |
 | Remove one image, leaving a placeholder or the default avatar | ImageRepository |
 | Remove a rating, updating the average in a transaction | RatingRepository, CampsiteRepository |
+| Remove a review, marking it removed | RatingRepository, CampsiteDetailsScreen |
 | Let only admins remove other users' data; an admin cannot remove their own profile from the admin screens | UserProfile |
 
 ---
@@ -537,7 +539,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | A09 | `LogsScreen` | Logs (Notification Log and Message Log tabs) | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
 | A09b | `MessageLogConversationScreen` | Message Log Conversation | [AdminController](#admincontroller) |
 
-**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b), Remove Image (A08) and Remove Rating (A10).
+**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b), Remove Image (A08), Remove Rating (A10) and Remove Review (A10).
 
 ### MainActivity
 

@@ -20,8 +20,8 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ## Admin (A00–A10)
 ![Admin screens](images/UI-Mockups-6-Admin.png)
 
-### Admin · Remove Campsite Ratings (A10)
-When an admin views a campsite's details screen, each rating is displayed in the ratings section with the entrant's name, stars, date, and a "Remove" button. Tapping "Remove" prompts a confirmation dialog before removing the rating and adjusting the campsite's average.
+### Admin · Remove Campsite Ratings & Reviews (A10)
+When an admin views a campsite's details screen, each rating and review is displayed with a "Remove" button. Tapping "Remove" prompts a confirmation dialog before removing the review or rating. Removing a review takes down the offensive text while leaving the star rating intact; removing a rating adjusts the campsite's average.
 
 ## Stories without their own screen
 - US 02.05.01a and 02.05.01b (the random draw, which starts automatically when registration closes) and T-12 (the replacement draw) run in the background. Their results appear on the Waiting List (O11) and in Notifications (E10).
