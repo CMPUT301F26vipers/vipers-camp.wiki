@@ -51,7 +51,7 @@
 | Mark a date range or a single night available or unavailable; refuse past nights and nights that are already reserved | — |
 | Know which nights are held by Confirmed reservations | Reservation |
 | Tell which nights in a range are free (available and not reserved) | — |
-| Hold nights for a new reservation; release them when a reservation is cancelled or rejected | Reservation |
+| Score how close the campsite's free nights are to the entrant's preferred dates | CampsiteSearchController |
 
 ### Lottery
 
@@ -104,12 +104,12 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Know its recipient, sender (the system, an owner or an admin), campsite, text and time | UserProfile, Campsite |
+| Know its recipient, sender, campsite, lottery, reservation, title, message and time | UserProfile, Campsite, Lottery, Reservation |
 | Know its type: WON, NOT_SELECTED, RESERVATION_CONFIRMED, RESERVATION_CANCELLED, RESERVATION_REJECTED, OWNER_BROADCAST, NEW_MESSAGE or CAMPSITE_REMOVED | — |
 | Know what to open when tapped (the Reserve screen, a reservation, a message thread or a campsite) | Lottery, Reservation |
 | Know whether it has been read, and whether it has already been shown as a device notification | — |
-| Know its batch ID: every notification created by one send (a draw's results, an owner broadcast or a removal notice) shares it, so the owner's sent list and the admin log can show one row per send with its recipient count | Lottery |
-| Reject an empty owner message | — |
+| Know its optional batch ID, which groups notifications from one owner broadcast so the owner's sent list and the admin log can show one row per send with its recipient count | — |
+| Reject an empty or blank owner message | — |
 
 ### Message
 
@@ -133,12 +133,14 @@
 
 ### ImageAsset
 
-*A record of one uploaded image, so admins can browse every image.*
+*A record of one uploaded image, so admins can browse and remove every image.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Know its storage location, who uploaded it and what it belongs to (a campsite or a profile) | Campsite, UserProfile |
+| Know its JPEG image data stored as Base64 text | — |
+| Know who uploaded it, when it was uploaded and what it belongs to (a campsite or a profile) | Campsite, UserProfile |
 | Know the label shown in the admin browser (campsite name or user name) | — |
+| Decode the Base64 data into JPEG bytes and check that the image is small enough to fit in a Firestore document | ImageRepository |
 
 ---
 
