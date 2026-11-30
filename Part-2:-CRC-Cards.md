@@ -96,6 +96,7 @@
 | Tell whether it is Active (Confirmed and check-out today or later) or Past (everything else: completed, cancelled or rejected stays) | — |
 | Tell whether it can be cancelled (Confirmed and check-in has not passed) | — |
 | Tell whether the stay can be rated (Confirmed and check-out has passed) | — |
+| Tell whether the entrant can message the campsite owner (`canMessageOwner`: Confirmed status and the entrant holds the reservation) | UserProfile, MessageController, ReservationDetailsScreen |
 
 ### Notification
 
@@ -422,6 +423,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load one reservation by ID, but only if it belongs to this device's user | Reservation, ReservationRepository, DeviceIdentityManager, ReservationDetailsScreen |
 | Load the reservation's campsite for its name, address and photo | Campsite, CampsiteRepository, ReservationDetailsScreen |
 | Give the screen the dates, group size, total price and reservation number, or an error if loading failed | Reservation, ReservationDetailsScreen |
+| Enable messaging the campsite owner when eligible (`canMessageOwner`) | Reservation, MessagesScreen, MessageController |
 
 ### RateCampsiteController
 
@@ -474,7 +476,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Send a message on a reservation the sender belongs to (the owner, or the entrant if two-way messaging is built); reject empty messages | Message, Reservation, MessageRepository |
+| Send a message on a reservation the sender belongs to (the owner, or the entrant holding the confirmed reservation); reject empty messages (US 01.14.01) | Message, Reservation, MessageRepository, ReservationDetailsScreen, MessagesScreen |
 | Ask for a NEW_MESSAGE notification to the other side | NotificationService |
 | Give admins read-only access to every thread | MessageRepository |
 
@@ -524,8 +526,8 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
 | E13 | `ReserveScreen` (shown as `ReservationConfirmationDialog`) | Reservation Confirmed | [ReserveController](#reservecontroller) |
 | E14, E14b | `MyReservationsScreen` | My Reservations (Past) | Own card |
-| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller), [ReservationDetailsController](#reservationdetailscontroller) |
-| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen) |
+| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller), [ReservationDetailsController](#reservationdetailscontroller), [MessagesScreen](#messagesscreen) |
+| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen), [ReservationDetailsScreen](#reservationdetailsscreen) |
 | E18, E18b | `ProfileScreen` | Profile (Saved) | Own card |
 | E20, E20b | `SettingsScreen` | Settings (Notifications Off) | [ProfileController](#profilecontroller), [ProfileScreen](#profilescreen) |
 | E21 | `PolicyScreen` | Policy | [ProfileScreen](#profilescreen) |
