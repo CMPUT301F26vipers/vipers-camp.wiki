@@ -7,11 +7,21 @@ Each storyboard starts from where that user begins: the entrant boards from app 
 ### Storyboard A1 · Entrant: launch, search, scan, join and rate
 ![Storyboard A1 · Entrant: launch, search, scan, join and rate](images/Storyboard-01-SSB1-Entrant-Flows.png)
 
+*Part 4 Sequence Updates:*
+- **Open in Maps (E05 $\rightarrow$ External Maps):** When a campsite has saved coordinates, tapping "Open in Maps" on E05 launches Google Maps via geo-URI. Pressing Android Back returns cleanly to E05.
+- **Rate and Review Stay (E05 / E14b $\rightarrow$ E09):** Tapping "Rate" opens the updated Rate & Review dialog (E09). Selecting stars and writing a review updates the campsite's rating stats and appends the stay review to E05's reviews list.
+
 ### Storyboard A2 · Entrant: win and reserve, managing reservations, profile and switching to the owner side
 ![Storyboard A2 · Entrant: win and reserve, managing reservations, profile and switching to the owner side](images/Storyboard-02-SSB1b-Entrant-Flows-2.png)
 
+*Part 4 Sequence Updates:*
+- **Message Owner Navigation Edge (E15 $\rightarrow$ E17):** Entrant opens Reservation Details (E15) and taps "Message Owner", navigating directly to the Messages conversation thread (E17, US 01.14.01).
+
 ### Storyboard A3 · Entrant: losing the draw, other notifications, past reservations and CSV, rest of Profile
 ![Storyboard A3 · Entrant: losing the draw, other notifications, past reservations and CSV, rest of Profile](images/Storyboard-03-SSB1c-Entrant-Flows-3.png)
+
+*Part 4 Sequence Updates:*
+- **Past Reservation Review (E14b $\rightarrow$ E09):** Completed stays show the "Completed" chip and a "Rate" action, enabling review submission directly from past reservation history.
 
 ### Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations
 ![Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations](images/Storyboard-04-SSB2-Owner-Flows.png)
