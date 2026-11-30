@@ -17,10 +17,10 @@ What the team, and each member, planned and did in each week of Project Part 4 (
 
 | Week | Dates | Goal | Sprint review with the TA | Result |
 |---|---|---|---|---|
-| 1 | Nov 7 – 13 | Read the Part 3 feedback, add the new course stories to the backlog and plan the rounds | _(lab date)_ | Planning only |
-| 2 | Nov 14 – 20 | Round 1: the stories other stories depend on (reservations, opt-out, photos, CI) | _(lab date)_ | 8 pull requests merged |
-| 3 | Nov 21 – 27 | Rounds 2 and 3: messaging, QR codes, the automatic draw, admin browsing, profile photo and delete | _(lab date)_ | 20 pull requests merged |
-| 4 | Nov 28 – Dec 4 | Admin removal, reviews and ratings, past and cancelled reservations, and the final deliverables | _(lab date)_ | 12 pull requests merged so far |
+| 1 | Nov 7 – 13 | Read the Part 3 feedback, add the new course stories to the backlog and plan the rounds | No lab (reading week) | Planning only |
+| 2 | Nov 14 – 20 | Round 1: the stories other stories depend on (reservations, opt-out, photos, CI) | Nov 18: [[Team Meeting 6|Team-Meeting-6:-Part-3-Demo]] (Part 3 demo) | 8 pull requests merged |
+| 3 | Nov 21 – 27 | Rounds 2 and 3: messaging, QR codes, the automatic draw, admin browsing, profile photo and delete | Nov 25: [[Team Meeting 7|Team-Meeting-7:-Part-4-Demo-Planning]] (Part 4 demo planning) | 20 pull requests merged |
+| 4 | Nov 28 – Dec 4 | Admin removal, reviews and ratings, past and cancelled reservations, and the final deliverables | Dec 2 lab | 12 pull requests merged so far |
 
 ---
 
@@ -149,4 +149,3 @@ _No merged pull requests this week:_ Maazin, Huan (stories still in progress or 
 | Merge conflicts in shared files (`AppContainer`, `AppNavigation`, the repositories) | Several stories added to the same files in the same days | Merge main often, and say in the PR when it touches a shared file |
 | Most PRs merged in the second half of the part | Later rounds waited on the shared pieces from Rounds 1 and 2 | Keep the shared pieces small so they can merge in the first week |
 
-_Sprint review dates and anything decided at them still need to be filled in from our lab notes._

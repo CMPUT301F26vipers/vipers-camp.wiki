@@ -9,6 +9,8 @@
 - [[Team Meeting 3|Team-Meeting-3:-Part-3-Kickoff-with-TA]]
 - [[Team Meeting 4|Team-Meeting-4:-Progress-Check-and-Issue-Assignment]]
 - [[Team Meeting 5|Team-Meeting-5:-Status-and-Half-Way-Checkpoint]]
+- [[Team Meeting 6|Team-Meeting-6:-Part-3-Demo]]
+- [[Team Meeting 7|Team-Meeting-7:-Part-4-Demo-Planning]]
 
 </details>
 
