@@ -31,28 +31,28 @@ Our TA's feedback on Project Part 3, the half-way checkpoint (**10/10, Excellent
 ### 1. Make the UML diagram legible
 > *Feedback:* the relationships (arrows) between the classes are messy and hard to follow, and the diagram is largely illegible. Reduce unnecessary classes, use an editor such as draw.io or Figma so the arrows don't jump all over the diagram, and try different sizes so it renders legibly inside GitHub.
 
-**What we did:** _(fill in when the final UML is done; this is deliverable D-5)_
-- Took out the classes that don't add anything to the design (e.g. small helper and result classes) and kept each diagram to one part of the app.
-- Redrew the diagrams in draw.io so the arrows don't cross the whole page, and checked that each one is readable at the size GitHub shows it.
-- Updated [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]] with the new diagrams.
+**Status: in progress (final UML, Huan).** What we are doing for the final diagrams:
+- Leave out small helper and result classes that don't add anything to the design, and keep each diagram to one part of the app.
+- Lay the diagrams out so the arrows don't cross the whole page, and check that each one is readable at the size GitHub shows it.
+- Replace the diagrams on [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]] with the final ones.
 
 ### 2. Use one interface for the repositories
 > *Tip:* if several repository classes have the same relationship with another class and only differ in the data they access, use a common interface in the UML instead of every repository.
 
-**What we did:** _(fill in with D-5)_ Our controllers already depend on repository interfaces (e.g. `ProfileRepository`, `CampsiteRepository`), each with a Firestore and a fake version. The diagram now shows the controllers pointing to the repositories as one group, instead of an arrow from every controller to every repository and its two versions.
+**Status: in progress (final UML).** Our controllers already depend on repository interfaces (e.g. `ProfileRepository`, `CampsiteRepository`), each with a Firestore and a fake version. The final diagram will show the controllers pointing to the repositories as one group, instead of an arrow from every controller to every repository and its two versions.
 
 ### 3. Add multiplicities
 > *Feedback:* include multiplicities in relationships where needed.
 
-**What we did:** _(fill in with D-5)_ Added multiplicities to the model relationships, e.g. one `Campsite` has many `Lottery`s, one `Lottery` has many `LotteryEntry`s, and one `UserProfile` has many `Reservation`s.
+**Status: in progress (final UML).** The final model diagram will show multiplicities, e.g. one `Campsite` has many `Lottery`s, one `Lottery` has many `LotteryEntry`s, and one `UserProfile` has many `Reservation`s.
 
 ### 4. Update the README
 > *Feedback:* the README should describe the app, have a table with each member's name and CCID, and list any references or sources we used.
 
-**What we did:** _(fill in when done)_ `README.md` now has:
-- a short description of Vipers Camp and what entrants, owners and admins can do
+**Done** in [#178](https://github.com/CMPUT301F26vipers/vipers-camp/pull/178). `README.md` now has:
+- a description of Vipers Camp and what entrants, owners and admins can do
 - a table with each member's name, CCID and GitHub username
-- the references and sources we used (Android and Firebase docs, and the libraries ZXing, the Google code scanner and WorkManager)
+- the references we used: the Android, Jetpack Compose and Firestore docs, WorkManager, ZXing, the Google code scanner, and the course lab materials
 
 ---
 
