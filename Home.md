@@ -37,6 +37,7 @@
 <summary><b>Project Feedback</b></summary>
 
 - [[Part 2 Feedback Review|Part-2:-Feedback-Review]]
+- [[Part 3 Feedback Review|Part-3:-Feedback-Review]]
 
 </details>
 
@@ -45,5 +46,12 @@
 
 - [[Weekly Breakdown|Part-3:-Weekly-Breakdown]]
 - [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]]
+
+</details>
+
+<details>
+<summary><b>Project Part 4</b></summary>
+
+- [[Weekly Breakdown|Part-4:-Weekly-Breakdown]]
 
 </details>
