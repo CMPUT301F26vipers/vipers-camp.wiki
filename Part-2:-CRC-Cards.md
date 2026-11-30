@@ -122,12 +122,13 @@
 
 ### Rating
 
-*One entrant's star rating of one campsite (US 01.13.01).*
+*One entrant's star rating and review of one campsite (US 01.13.01, US 01.13.02).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Know the campsite, the entrant and 1 to 5 stars | Campsite, UserProfile |
-| Use the ID `campsiteId_userId`, so rating again replaces the old rating | RatingRepository, RateCampsiteController |
+| Know the campsite, the entrant, 1 to 5 stars, review text, creation time, and removed status | Campsite, UserProfile |
+| Use the ID `campsiteId_userId`, so rating and reviewing again replaces the old rating and review | RatingRepository, RateCampsiteController |
+| Validate that review text cannot be empty or blank, and check visible review eligibility | — |
 
 ### ImageAsset
 
@@ -168,15 +169,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
 | Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
 | Mark a campsite as removed | Campsite, DeletionService |
+| Save and load reviews for a campsite | Campsite, Rating, CampsiteDetailsController |
 
 ### RatingRepository
 
-*Reads and writes campsite ratings in Firestore, and updates campsite rating totals in a transaction (US 01.13.01).*
+*Reads and writes campsite ratings and reviews in Firestore, and updates campsite rating totals in a transaction (US 01.13.01, US 01.13.02).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load an entrant's rating for a campsite, or all ratings for a campsite | Rating, RateCampsiteController |
-| Save or replace an entrant's rating (1–5 stars) using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
+| Load an entrant's rating for a campsite, or all ratings and reviews for a campsite | Rating, RateCampsiteController, CampsiteDetailsController |
+| Save or replace an entrant's rating (1–5 stars) and optional review text using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
 
 ### LotteryRepository
 
@@ -287,6 +289,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load one campsite by ID for an entrant; a removed campsite shows "Campsite not found" | Campsite, CampsiteRepository, CampsiteDetailsScreen |
 | Find the campsite's lottery that is open for registration, with its deadline | Lottery, LotteryRepository, CampsiteDetailsScreen |
 | Tell whether this entrant has joined, whether the waiting list is full and whether they can join (not their own campsite, not drawn yet); Join opens the lottery's details | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
+| Load entrant reviews for the campsite, sorted newest first, showing author name, stars, date, and text while excluding removed reviews (US 01.13.02) | Rating, RatingRepository, ProfileRepository, CampsiteDetailsScreen |
 
 ### CampsiteController
 
@@ -410,14 +413,14 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### RateCampsiteController
 
-*Handles rating a campsite after a completed stay (US 01.13.01, mockup E09).*
+*Handles rating a campsite and posting a review after a completed stay (US 01.13.01, US 01.13.02, mockup E09).*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Check whether the entrant has a completed stay at the campsite to see if they are eligible to rate | Reservation, ReservationRepository |
-| Load the entrant's existing rating if one exists | Rating, RatingRepository |
-| Track the selected star count (1 to 5 stars) | RateCampsiteDialog |
-| Save or replace the rating and update the campsite's average rating in the same transaction | RatingRepository, RateCampsiteDialog |
+| Load the entrant's existing rating and review if one exists | Rating, RatingRepository |
+| Track the selected star count (1 to 5 stars) and written review text | RateCampsiteDialog |
+| Validate that review text is not empty and save or replace the rating and review | Rating, RatingRepository, RateCampsiteDialog |
 
 ### CsvExporter
 
