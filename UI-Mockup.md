@@ -57,8 +57,16 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ## Admin (A00–A10)
 ![Admin screens](images/UI-Mockups-6-Admin.png)
 
-### Admin · Remove Campsite Ratings & Reviews (A10)
-When an admin views a campsite's details screen, each rating and review is displayed with a "Remove" button. Tapping "Remove" prompts a confirmation dialog before removing the review or rating. Removing a review takes down the offensive text while leaving the star rating intact; removing a rating adjusts the campsite's average.
+### Screen Updates & Part 4 Features (A00–A10)
+- **A01 (Admin Home):** The landing screen for administrators (only visible if `isAdmin == true`), linking to Campsites (A02), Profiles (A04), Images (A07), Notification Log (A09), and Message Log (A09).
+- **A02 / A03 (Browse Campsites & Remove Campsite Dialog):** Search and browse all registered campsites with owner names. "Remove" button prompts A03 dialog and cascades cancellations to active reservations.
+- **A04 / A04b / A05 / A06 (Browse Profiles, Details & Remove Profile Dialog):** Browse all users, view their owned campsites, and remove policy-violating profiles.
+- **A07 / A07b / A08 (Browse Images, Preview & Remove Image Dialog):** Grid of all uploaded promo and profile images. Tapping opens full preview (A07b) with "Remove" action (A08) to remove offending photos.
+- **A09 / A09b (Notification Log & Message Log Conversation):** System logs displaying chronological notifications across the app and full entrant-owner conversation threads for any reservation.
+- **A10 (Campsite Moderation · Remove Ratings & Reviews):**
+  - When an administrator views `CampsiteDetailsScreen` (mockup E05/A10), moderation controls become visible:
+    1. **Ratings Section (US 03.09.01):** Displays all entrant ratings with author name, stars (1–5), and a "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_rating`), which subtracts the stars from `ratingSum` and decrements `ratingCount` in an atomic transaction.
+    2. **Reviews Moderation (US 03.10.01):** Each review card displays an individual "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_review`), soft-deleting the review (`removed = true`) to take down offensive text while leaving the entrant's star rating and campsite averages intact.
 
 ## Stories without their own screen
 - US 02.05.01a and 02.05.01b (the random draw, which starts automatically when registration closes) and T-12 (the replacement draw) run in the background. Their results appear on the Waiting List (O11) and in Notifications (E10).
