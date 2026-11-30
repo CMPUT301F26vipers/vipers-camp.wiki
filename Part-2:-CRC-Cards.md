@@ -285,10 +285,9 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Get a stable ID for this device that stays the same across restarts | — |
-| At launch, tell whether this device already has a profile, so the app opens the first-launch profile screen or Home | ProfileRepository, MainActivity, WelcomeScreen, HomeScreen |
-| Give every other class the current user's ID and profile | UserProfile |
-| Treat the device as new once its profile has been deleted | DeletionService |
+| Provide a stable ID for the current device | — |
+| Load the profile associated with the device's user ID | UserProfile, ProfileRepository |
+| Tell whether the device already has a profile, so the app can open Welcome or Home | ProfileRepository, MainActivity |
 
 ### ProfileController
 
@@ -298,9 +297,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Create the profile on the first launch with a name (required) and optional email and phone | UserProfile, ProfileRepository, DeviceIdentityManager, WelcomeScreen |
 | Load the profile, check edits to name, email and phone with an error next to each wrong field, and save them | UserProfile, ProfileRepository, ProfileScreen |
-| Change or remove the profile photo | ImageRepository, ProfileScreen |
+| Read and compress a picked photo, then change or remove the profile photo | PhotoReader, ProfileRepository, ImageAsset, ProfileScreen |
 | Turn notifications on or off | UserProfile, ProfileRepository, SettingsScreen |
-| Delete the profile after a confirmation | DeletionService, ProfileScreen |
 
 ### DeleteProfileController
 
@@ -339,14 +337,13 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### CampsiteController
 
-*Handles the Add Campsite and Edit Campsite form (details, price, rules, photo and location), and the campsite's QR code.*
+*Handles the Add Campsite and Edit Campsite form (details, price, rules, photo and location).*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Validate and save a new or edited campsite; only its owner can edit it | Campsite, CampsiteRepository, CampsiteFormScreen |
 | Pick and compress a promo photo using PhotoReader, upload it to ImageRepository as an ImageAsset, or delete/replace an existing photo while preserving form fields | ImageRepository, PhotoReader, ImageAsset, CampsiteFormScreen |
-| Look up the address with Android's Geocoder (up to 5 places) and save the chosen coordinates | Campsite, CampsiteFormScreen |
-| Make the campsite's QR code (ZXing; a link with the campsite ID, the same every time) and save it as an image | Campsite, OwnerCampsiteScreen |
+| Find possible locations for the campsite's address and save the chosen coordinates | PlaceFinder, Campsite, CampsiteFormScreen |
 
 ### OwnerCampsiteController
 
@@ -388,13 +385,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### LotteryDetailsController
 
-*Handles the Lottery Details screen (O09) for one lottery: its details, and joining and leaving its waiting list.*
+*Handles the Lottery Details screen (O09) for one lottery, including joining, leaving and drawing its waiting list.*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Give the screen one lottery's nights, periods, number of winners, status and waiting-list count | Lottery, LotteryRepository, LotteryDetailsScreen |
-| Join: check that the group size is between 1 and the campsite's maximum occupancy, then add the entry | LotteryEntry, Campsite, LotteryRepository, LotteryDetailsScreen |
+| Determine the current user's ownership and waiting-list status | Lottery, LotteryEntry, LotteryRepository |
+| Join the waiting list after checking registration eligibility, capacity and group size against the covered campsites | LotteryEntry, Campsite, CampsiteRepository, LotteryRepository |
 | Leave the waiting list before the draw | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
+| Check whether the owner can draw the lottery and run the draw when requested | Lottery, LotteryDrawer |
+| Refresh the lottery details after joining, leaving or drawing, and report success or errors | LotteryDetailsScreen |
 
 ### WaitingListController
 
@@ -411,12 +411,14 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Randomly pick the set number of winners from the WAITING entries (everyone, if fewer joined) and mark the rest LOST | Lottery, LotteryEntry |
-| Run the draw through a transaction, so it happens only once even if several devices start it | LotteryRepository |
+| Randomly pick the set number of winners from eligible WAITING entries and mark the remaining entrants LOST | Lottery, LotteryEntry |
+| Close registration before running an owner's manual draw | LotteryRepository, LotteryDetailsController |
+| Stage and commit the draw results safely, preventing multiple devices from committing different draws | LotteryRepository |
+| Reconcile entry statuses and notifications after a committed draw, allowing interrupted operations to finish safely | LotteryRepository, NotificationService |
 | Close a lottery with an empty waiting list, with no winners and no error | Lottery |
-| Draw one replacement winner from the LOST entries when a winner declines during the booking period | LotteryEntry, ReserveController |
-| Ask for the win and loss notifications | NotificationService |
-| Use an injected `Random`, so tests are repeatable | — |
+| Atomically decline a win and promote an eligible LOST entrant during the booking period, if one is available | LotteryEntry, LotteryRepository, ReserveController |
+| Send draw notifications and prepare replacement winner notifications | NotificationService |
+| Use an injected Random, so tests are repeatable | — |
 
 ### DrawAndNotifyWorker
 
@@ -440,12 +442,13 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ReservationController
 
-*Handles reservations after they are made: listing them and cancelling them.*
+*Handles the entrant's and owner's reservation lists.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Cancel a reservation for the entrant, then send the notification | ReservationRepository, NotificationService, ReservationDetailsScreen |
-| List an entrant's Active and Past reservations, and an owner's Active, Past and Cancelled ones | ReservationRepository, Reservation, MyReservationsScreen, OwnerReservationsScreen |
+| List an entrant's Active and Past reservations | ReservationRepository, Reservation, MyReservationsScreen |
+| List an owner's Active, Past and Cancelled reservations, with the entrant's name | ReservationRepository, Reservation, ProfileRepository, OwnerReservationsScreen |
+| Give the screens their loading, empty and error states | MyReservationsScreen, OwnerReservationsScreen |
 
 ### OwnerReservationDetailsController
 
@@ -466,7 +469,8 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load one reservation by ID, but only if it belongs to this device's user | Reservation, ReservationRepository, DeviceIdentityManager, ReservationDetailsScreen |
 | Load the reservation's campsite for its name, address and photo | Campsite, CampsiteRepository, ReservationDetailsScreen |
 | Give the screen the dates, group size, total price and reservation number, or an error if loading failed | Reservation, ReservationDetailsScreen |
-| Enable messaging the campsite owner when eligible (`canMessageOwner`) | Reservation, MessagesScreen, MessageController |
+| Check whether the reservation can still be cancelled and cancel it after confirmation | Reservation, ReservationRepository, ReservationDetailsScreen |
+| Enable messaging the campsite owner when eligible | Reservation, MessagesScreen, MessageController |
 
 ### RateCampsiteController
 
@@ -495,14 +499,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| After a draw, send each entrant exactly one WON or NOT_SELECTED notification | Notification, NotificationRepository |
+| After a draw, send each entrant a WON or NOT_SELECTED notification, using deterministic IDs to avoid duplicates | Notification, NotificationRepository, LotteryDrawer |
+| Prepare the notification for a replacement winner | Notification, LotteryDrawer |
 | Give the Notifications tab the user's live inbox, and mark items as read | NotificationRepository, NotificationsController |
-| Send the reservation confirmed, cancelled and rejected (with reason) notifications | Reservation |
-| Send a non-empty owner broadcast to a whole waiting list | LotteryRepository |
-| Tell the other side about a new message | MessageController |
-| Tell affected entrants when a campsite or its owner is removed | DeletionService |
-| Skip users who turned notifications off | UserProfile |
-| Post an Android notification that opens the same screen as the inbox item; fall back to the inbox alone if permission is refused | MainActivity |
+| Send reservation rejection notifications, including the reason | Reservation, NotificationRepository |
+| Find waiting-list recipients and send a non-empty owner broadcast, using a batch ID to avoid duplicates on retries | LotteryRepository, NotificationRepository, SendNotificationController |
+| Load an owner's sent broadcasts with their recipient counts and campsite details | NotificationRepository, LotteryRepository, CampsiteRepository, SentNotificationsController |
+| Tell the other side about a new message | Message, MessageController |
+| Tell affected entrants when a policy-violating owner is removed, including the optional reason | DeletionService |
+| Respect users' notification preferences | UserProfile, ProfileRepository |
+| Show new inbox items as Android notifications, avoiding duplicate device alerts | DeviceNotifier, NotificationRepository |
 
 ### DeviceNotifier
 
@@ -549,35 +555,38 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Send a message on a reservation the sender belongs to (the owner, or the entrant holding the confirmed reservation); reject empty messages (US 01.14.01) | Message, Reservation, MessageRepository, ReservationDetailsScreen, MessagesScreen |
+| Load the reservation, check that the current user belongs to it, and find the other person's name | ReservationRepository, ProfileRepository, Reservation |
+| Listen to the reservation's messages so the conversation updates live | Message, MessageRepository, MessagesScreen |
+| Send a message on an eligible reservation; reject empty or blank messages | Message, Reservation, MessageRepository, MessagesScreen |
 | Ask for a NEW_MESSAGE notification to the other side | NotificationService |
-| Give admins read-only access to every thread | MessageRepository |
 
 ### AdminController
 
-*Handles the admin screens: browsing and removing campsites, profiles and images, and reading the logs.*
+*Handles the admin screens: browsing and removing campsites, profiles, owners and images, and reading the logs.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| List all campsites with their owner's name, and search them | CampsiteRepository, ProfileRepository, BrowseCampsitesScreen |
-| List all profiles, and show one profile's details and its campsites | ProfileRepository, CampsiteRepository, BrowseProfilesScreen, ProfileDetailsScreen |
-| List all images | ImageRepository, BrowseImagesScreen |
-| Show the notification log and the message log, newest first, and one conversation | NotificationRepository, MessageRepository, LogsScreen, MessageLogConversationScreen |
-| Remove a campsite, a profile or an image after a confirmation | DeletionService |
-| Remove a rating, updating the average after a confirmation | DeletionService, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
+| List all campsites with their owner's name | CampsiteRepository, ProfileRepository, BrowseCampsitesScreen |
+| List all profiles, identify which users own campsites, and show one profile's details and its campsites | ProfileRepository, CampsiteRepository, BrowseProfilesScreen, ProfileDetailsScreen |
+| List all images with their associated owner names and show individual image details | ImageRepository, ProfileRepository, CampsiteRepository, BrowseImagesScreen, ImageDetailsScreen |
+| Show the notification log and the message log, newest first, and one conversation | NotificationRepository, MessageRepository, ReservationRepository, ProfileRepository, LotteryRepository, LogsScreen, MessageLogConversationScreen |
+| Remove a campsite, profile or image after a confirmation | DeletionService |
+| Remove a policy-violating owner and their campsites after confirmation, with an optional reason | DeletionService, ProfileDetailsScreen |
+| Prevent admins from removing their own profile through the admin screens | UserProfile, ProfileDetailsScreen |
+| Refresh the affected lists after removal and give the screens their progress, success and error states | DeletionService |
 
 ### DeletionService
 
-*Removes profiles, campsites, owners and images: deletes personal data and marks everything linked to it as removed.*
+*Handles the removal of profiles, campsites, owners and images, together with their associated data.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Delete a profile: hard-delete the profile and its image, mark its entries REMOVED, cancel its active reservations, remove the campsites it owns | ProfileRepository, ImageRepository, LotteryRepository, ReservationRepository |
-| Remove a campsite: mark the campsite and its lotteries removed, delete its image, cancel its active reservations and notify those entrants | CampsiteRepository, LotteryRepository, ReservationRepository, NotificationService |
-| Remove a policy-violating owner: their profile plus all of their campsites | ProfileRepository, CampsiteRepository |
-| Remove one image, leaving a placeholder or the default avatar | ImageRepository |
-| Remove a rating, updating the average in a transaction | RatingRepository, CampsiteRepository |
-| Let only admins remove other users' data; an admin cannot remove their own profile from the admin screens | UserProfile |
+| Delete a profile and its image, remove its active lottery entries, cancel its active reservations and remove the campsites it owns | ProfileRepository, LotteryRepository, ReservationRepository, CampsiteRepository |
+| Remove a campsite and its image, cancel its active reservations and notify affected entrants | CampsiteRepository, ImageRepository, ReservationRepository, NotificationService |
+| Update or remove affected lotteries and their entries when a campsite is removed | LotteryRepository, CampsiteRepository |
+| Remove a policy-violating owner and their campsites, notifying affected entrants and reservation holders with an optional reason | ProfileRepository, CampsiteRepository, NotificationService |
+| Remove an image and atomically clear its associated profile or campsite image reference if it still matches | ImageAsset, ImageRepository, ProfileRepository, CampsiteRepository |
+| Preserve past reservations and existing message logs | ReservationRepository |
 
 ---
 
