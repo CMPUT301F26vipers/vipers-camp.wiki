@@ -606,20 +606,20 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
 | E13 | `ReserveScreen` (shown as `ReservationConfirmationDialog`) | Reservation Confirmed | [ReserveController](#reservecontroller) |
 | E14, E14b | `MyReservationsScreen` | My Reservations (Past) | Own card |
-| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller), [ReservationDetailsController](#reservationdetailscontroller), [MessagesScreen](#messagesscreen) |
-| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen), [ReservationDetailsScreen](#reservationdetailsscreen) |
+| E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationDetailsController](#reservationdetailscontroller), [MessageController](#messagecontroller) |
+| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen), [ReservationDetailsController](#reservationdetailscontroller) |
 | E18, E18b | `ProfileScreen` | Profile (Saved) | Own card |
 | E20, E20b | `SettingsScreen` | Settings (Notifications Off) | [ProfileController](#profilecontroller), [ProfileScreen](#profilescreen) |
 | E21 | `PolicyScreen` | Policy | [ProfileScreen](#profilescreen) |
-| O01 | `MyCampsitesScreen` | My Campsites | Own card |
+| O01 | `MyCampsitesScreen` | My Campsites | Own card, [MyCampsitesController](#mycampsitescontroller) |
 | O02, O05 | `CampsiteFormScreen` | Add Campsite, Edit Campsite | [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
 | O04 | `OwnerCampsiteScreen` | Owner Campsite | [OwnerCampsiteController](#ownercampsitecontroller), [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
 | O07 | `AvailabilityScreen` | Availability | [AvailabilityController](#availabilitycontroller) |
 | O08, O10 | `LotteryFormScreen` | Create Lottery, Edit Lottery | [LotteryController](#lotterycontroller) |
 | O09 | `LotteryDetailsScreen` | Lottery Details | [LotteryDetailsController](#lotterydetailscontroller), [CampsiteDetailsController](#campsitedetailscontroller) |
 | O11 | `WaitingListScreen` | Waiting List | [WaitingListController](#waitinglistcontroller) |
-| O12 | `SendNotificationScreen` | Send Notification | [NotificationService](#notificationservice) |
-| O13 | `SentNotificationsScreen` | Sent Notifications | [MyCampsitesScreen](#mycampsitesscreen), [NotificationService](#notificationservice) |
+| O12 | `SendNotificationScreen` | Send Notification | [SendNotificationController](#sendnotificationcontroller), [NotificationService](#notificationservice) |
+| O13 | `SentNotificationsScreen` | Sent Notifications | [MyCampsitesScreen](#mycampsitesscreen), [SentNotificationsController](#sentnotificationscontroller), [NotificationService](#notificationservice) |
 | O14, O14b, O14c | `OwnerReservationsScreen` | Owner Reservations (Cancelled, Past) | [MyCampsitesScreen](#mycampsitesscreen), [ReservationController](#reservationcontroller) |
 | O15 | `OwnerReservationDetailsScreen` | Owner Reservation Details | [OwnerReservationDetailsController](#ownerreservationdetailscontroller) |
 | A01 | `AdminHomeScreen` | Admin Home | Own card |
@@ -627,10 +627,11 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | A04 | `BrowseProfilesScreen` | Browse Profiles | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
 | A05 | `ProfileDetailsScreen` | Profile Details | [AdminController](#admincontroller) |
 | A07 | `BrowseImagesScreen` | Browse Images | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
+| A07b | `ImageDetailsScreen` | Image Preview | [AdminController](#admincontroller) |
 | A09 | `LogsScreen` | Logs (Notification Log and Message Log tabs) | [AdminController](#admincontroller), [AdminHomeScreen](#adminhomescreen) |
 | A09b | `MessageLogConversationScreen` | Message Log Conversation | [AdminController](#admincontroller) |
 
-**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b, A06), Image Preview (A07b), Remove Image (A08), Remove Rating (A10) and Remove Review (A10).
+**Dialogs** belong to the screen they open over, and the action they confirm goes to that screen's controller: Filters (E03), Join Waiting List (E06), Leave Waiting List (E08), Rate Campsite (E09), Decline Win (E12), Reservation Confirmed (E13), Download CSV (E15d), Cancel Reservation (E16), Delete Profile (E19), Find Location (O03), QR Code (O06), Reject Reservation (O16), Remove Campsite (A03), Remove Profile (A04b), Remove Owner (A06), Remove Image (A08), Remove Rating (A10) and Remove Review (A10).
 
 ### MainActivity
 
@@ -673,7 +674,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 
 | Responsibilities | Collaborators |
 |---|---|
-| List the user's own campsites with location and real lottery status, or an empty state with an Add Campsite prompt; its `MyCampsitesController` loads them | CampsiteRepository, LotteryRepository, Campsite |
+| List the user's own campsites with location and lottery status, or an empty state with an Add Campsite prompt | MyCampsitesController, Campsite |
 | Open the Add Campsite form from the + button | CampsiteFormScreen |
 | Open a campsite's owner view when it is tapped | OwnerCampsiteScreen |
 | Open the owner's Reservations list and Sent notifications list from the buttons at the top | OwnerReservationsScreen, SentNotificationsScreen |
@@ -696,7 +697,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 |---|---|
 | Show and edit name, email and phone, with errors next to the fields; Save shows "Profile saved" | ProfileController, UserProfile |
 | Change or remove the profile photo | ProfileController |
-| Delete the profile after a confirmation dialog that warns that owned campsites are removed too | ProfileController |
+| Show the profile deletion confirmation, warn about owned campsites, and display deletion progress or errors | DeleteProfileController |
 | Open the Settings and Policy screens | SettingsScreen, PolicyScreen |
 
 ### AdminHomeScreen
