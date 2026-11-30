@@ -157,8 +157,10 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load the profile for the device's user ID, or report that none exists yet (first launch) | UserProfile, DeviceIdentityManager |
 | Create and update profiles, including the notification setting | UserProfile, ProfileController |
 | Look up a display name by user ID; return "Deleted user" if the profile no longer exists | UserProfile, LotteryDetailsController, WaitingListController, ReservationController, AdminController |
-| List all profiles for admins, with whether each one owns campsites | UserProfile, CampsiteRepository, AdminController |
-| Hard-delete a profile | UserProfile, DeletionService, ProfileController |
+| List all profiles for admins | UserProfile, AdminController |
+| Update or remove a profile's photo | UserProfile, ImageAsset, ProfileController |
+| Clear a profile's image reference only if it matches the image being removed, and delete that image in the same transaction | UserProfile, ImageAsset, DeletionService |
+| Hard-delete a profile and its image | UserProfile, ImageAsset, DeletionService |
 
 ### CampsiteRepository
 
@@ -168,12 +170,11 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Save new and edited campsites | Campsite, CampsiteController |
 | Search campsites by name prefix, ignoring case and skipping removed campsites | Campsite, CampsiteSearchController |
-| List one owner's campsites, and list all campsites for admins | Campsite, MyCampsitesScreen, AdminController, ProfileRepository |
-| Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
+| List one owner's campsites, and list all campsites for admins | Campsite, MyCampsitesController, AdminController |
+| Load one campsite by ID | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
 | Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
 | Mark a campsite as removed | Campsite, DeletionService |
-| Save and load reviews for a campsite | Campsite, Rating, CampsiteDetailsController |
-| Remove a rating, updating the average in the same transaction | Rating, RatingRepository, CampsiteDetailsController |
+| Clear a campsite's image reference only if it matches the image being removed, and delete that image in the same transaction | Campsite, ImageAsset, DeletionService |
 
 ### RatingRepository
 
@@ -211,10 +212,10 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Create a reservation in a transaction that also holds its nights and sets the entry to Reserved; fail if another winner took any of those nights first | Reservation, AvailabilityCalendar, LotteryEntry, ReserveController |
-| Cancel or reject a reservation in a transaction that releases its nights | Reservation, AvailabilityCalendar, ReservationController, OwnerReservationDetailsController |
-| Load one reservation by ID | Reservation, ReservationController, OwnerReservationDetailsController, ReservationDetailsController |
-| List an entrant's reservations, and the reservations for an owner's campsites | Reservation, ReservationController |
-| Cancel every Confirmed reservation for a campsite or a user | Reservation, DeletionService |
+| Cancel or reject a reservation in a transaction that releases its nights | Reservation, AvailabilityCalendar, ReservationDetailsController, OwnerReservationDetailsController, DeletionService |
+| Load one reservation by ID | Reservation, ReservationDetailsController, OwnerReservationDetailsController |
+| List an entrant's reservations, and the reservations for an owner's campsites | Reservation, ReservationController, DeletionService |
+| Save reservation status changes and their associated notifications | Reservation, Notification |
 
 ### NotificationRepository
 
@@ -243,10 +244,10 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save a photo as Base64 JPEG in a Firestore document, returning its ID | ImageAsset, PhotoReader, CampsiteController, ProfileController |
-| Read an image's Base64 data by ID with in-memory caching | ImageAsset, CampsiteController, ProfileController |
+| Save a photo as Base64 JPEG in a Firestore document, returning its ID | ImageAsset, CampsiteController, ProfileController |
+| Read an image's Base64 data by ID with in-memory caching | ImageAsset |
 | List all ImageAssets for the admin image browser | ImageAsset, AdminController |
-| Delete an image document from Firestore, together with its record | ImageAsset, DeletionService, ProfileController, CampsiteController, AdminController |
+| Delete an image document from Firestore | ImageAsset, DeletionService, ProfileController, CampsiteController |
 
 ### PhotoReader
 
