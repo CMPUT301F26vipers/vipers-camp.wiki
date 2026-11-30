@@ -40,6 +40,22 @@ Each storyboard starts from where that user begins: the entrant boards from app 
 ### Storyboard C2 · Admin: removing a user from the list
 ![Storyboard C2 · Admin: removing a user from the list](images/Storyboard-07-SSB3b-Admin-Flows-2.png)
 
+### Storyboard C3 · Admin: moderating campsite ratings and reviews (A10)
+- **Remove Campsite Rating Flow (US 03.09.01):**
+  1. An administrator opens Campsite Details (E05/A10).
+  2. The Admin Ratings list shows each entrant rating with an individual "Remove" button.
+  3. The admin taps "Remove" on an unfair or policy-violating rating.
+  4. The confirmation dialog `dialog_remove_rating` ("Remove rating?") is presented.
+  5. The admin confirms $\rightarrow$ `removeRating` executes inside an atomic Firestore transaction.
+  6. The rating is marked `removed = true`, `ratingSum` and `ratingCount` on the campsite are recalculated, and the updated average immediately refreshes on details and search results.
+- **Remove Policy-Violating Review Flow (US 03.10.01):**
+  1. An administrator opens Campsite Details (E05/A10).
+  2. In the Reviews section, each review card displays a "Remove" button.
+  3. The admin taps "Remove" on an offensive or abusive review.
+  4. The confirmation dialog `dialog_remove_review` ("Remove review?") is presented.
+  5. The admin confirms $\rightarrow$ `removeReview` marks the rating record `removed = true`.
+  6. The offensive text is excluded from `hasVisibleReview` and instantly disappears from the campsite details screen, while preserving the entrant's numerical star rating.
+
 ## Customer scenarios
 
 The three scenarios from the project description, shown step by step.
