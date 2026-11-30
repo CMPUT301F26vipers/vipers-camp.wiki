@@ -186,7 +186,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery, LotteryController, CampsiteDetailsController, OwnerCampsiteController, CampsiteSearchController |
+| Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery, LotteryController, CampsiteDetailsController, OwnerCampsiteController, CampsiteSearchController, MyCampsitesScreen |
 | Load the current user's entry for a lottery, if there is one | LotteryEntry, CampsiteDetailsController, LotteryDetailsController, ReserveController |
 | Add an entry in a transaction that refuses duplicates, a full waiting list, and joins outside the registration period | LotteryEntry, Lottery, LotteryDetailsController |
 | Delete a Waiting entry | LotteryEntry, LotteryDetailsController |
