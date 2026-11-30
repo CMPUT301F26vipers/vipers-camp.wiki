@@ -7,8 +7,8 @@
 ### Contents
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
-- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository) · [PhotoReader](#photoreader)
-- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)  · [MyCampsitesController](#mycampsitescontroller) · [DeleteProfileController](#deleteprofilecontroller) · [SendNotificationController](#sendnotificationcontroller) · [SentNotificationsController](#sentnotificationscontroller)
+- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository) · [PhotoReader](#photoreader)  · [PlaceFinder](#placefinder)
+- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)  · [MyCampsitesController](#mycampsitescontroller) · [DeleteProfileController](#deleteprofilecontroller) · [SendNotificationController](#sendnotificationcontroller) · [SentNotificationsController](#sentnotificationscontroller)  · [DeviceNotifier](#devicenotifier) · [AppContainer](#appcontainer)
 - **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
 ---
@@ -254,9 +254,27 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Read a picked photo from content URI and shrink it to at most maxBytes JPEG data | ImageAsset, CampsiteController, ProfileController |
 
+### PlaceFinder
+
+*Looks up possible map locations for a campsite's address.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Find possible locations matching an address | — |
+| Return matching place names and coordinates for the owner to choose from | CampsiteController |
+
 ---
 
 ## Controllers (Logic Layer)
+
+### AppContainer
+
+*Provides the repositories and shared services used throughout the app.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Provide the repositories used by the app, allowing fake repositories in tests | Repository interfaces |
+| Provide the shared services and device identity used by controllers | DeviceIdentityManager, NotificationService, DeletionService, LotteryDrawer |
 
 ### DeviceIdentityManager
 
@@ -482,6 +500,15 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Tell affected entrants when a campsite or its owner is removed | DeletionService |
 | Skip users who turned notifications off | UserProfile |
 | Post an Android notification that opens the same screen as the inbox item; fall back to the inbox alone if permission is refused | MainActivity |
+
+### DeviceNotifier
+
+*Shows inbox notifications as Android device notifications.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Tell whether the device can display notifications | NotificationService |
+| Show a notification that opens the appropriate screen when tapped | Notification, NotificationService |
 
 ### NotificationsController
 
