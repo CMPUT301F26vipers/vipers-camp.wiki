@@ -182,6 +182,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load an entrant's rating for a campsite, or all ratings and reviews for a campsite | Rating, RateCampsiteController, CampsiteDetailsController |
 | Save or replace an entrant's rating (1–5 stars) and optional review text using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
 | Remove a rating, updating ratingSum and ratingCount in the same transaction | Rating, Campsite, CampsiteDetailsController |
+| Remove a review, marking reviewRemoved = true while keeping the star rating (US 03.10.01) | Rating, CampsiteDetailsController |
 
 ### LotteryRepository
 
@@ -303,6 +304,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Tell whether this entrant has joined, whether the waiting list is full and whether they can join (not their own campsite, not drawn yet); Join opens the lottery's details | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
 | Load entrant reviews for the campsite, sorted newest first, showing author name, stars, date, and text while excluding removed reviews (US 01.13.02) | Rating, RatingRepository, ProfileRepository, CampsiteDetailsScreen |
 | Remove a rating as an admin, updating the average in a transaction (US 03.09.01) | Rating, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
+| Remove a review as an admin after confirmation, hiding the review text while keeping the star rating (US 03.10.01) | Rating, RatingRepository, CampsiteDetailsScreen |
 
 ### CampsiteController
 
@@ -492,7 +494,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Show the notification log and the message log, newest first, and one conversation | NotificationRepository, MessageRepository, LogsScreen, MessageLogConversationScreen |
 | Remove a campsite, a profile or an image after a confirmation | DeletionService |
 | Remove a rating, updating the average after a confirmation | DeletionService, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
-| Remove a review after a confirmation | DeletionService, RatingRepository, CampsiteDetailsScreen |
 
 ### DeletionService
 
@@ -505,7 +506,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Remove a policy-violating owner: their profile plus all of their campsites | ProfileRepository, CampsiteRepository |
 | Remove one image, leaving a placeholder or the default avatar | ImageRepository |
 | Remove a rating, updating the average in a transaction | RatingRepository, CampsiteRepository |
-| Remove a review, marking it removed | RatingRepository, CampsiteDetailsScreen |
 | Let only admins remove other users' data; an admin cannot remove their own profile from the admin screens | UserProfile |
 
 ---
