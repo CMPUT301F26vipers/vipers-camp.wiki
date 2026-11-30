@@ -7,8 +7,8 @@
 ### Contents
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
-- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository)
-- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
+- **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository)
+- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
 - **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
 ---
@@ -122,12 +122,12 @@
 
 ### Rating
 
-*One entrant's star rating of one campsite.*
+*One entrant's star rating of one campsite (US 01.13.01).*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Know the campsite, the entrant and 1 to 5 stars | Campsite, UserProfile |
-| Use the ID `campsiteId_userId`, so rating again replaces the old rating | — |
+| Use the ID `campsiteId_userId`, so rating again replaces the old rating | RatingRepository, RateCampsiteController |
 
 ### ImageAsset
 
@@ -158,7 +158,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### CampsiteRepository
 
-*Reads and writes campsites in Firestore, together with the data kept under each campsite: its availability calendar and its ratings.*
+*Reads and writes campsites in Firestore, together with the data kept under each campsite: its availability calendar.*
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -167,8 +167,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | List one owner's campsites, and list all campsites for admins | Campsite, MyCampsitesScreen, AdminController, ProfileRepository |
 | Load one campsite by ID (for details and QR links), or report "Campsite not found" if it was removed | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
 | Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
-| Save a rating and update the campsite's average in the same transaction | Rating, Campsite, ReservationController|
 | Mark a campsite as removed | Campsite, DeletionService |
+
+### RatingRepository
+
+*Reads and writes campsite ratings in Firestore, and updates campsite rating totals in a transaction (US 01.13.01).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load an entrant's rating for a campsite, or all ratings for a campsite | Rating, RateCampsiteController |
+| Save or replace an entrant's rating (1–5 stars) using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
 
 ### LotteryRepository
 
@@ -373,13 +381,12 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 ### ReservationController
 
-*Handles reservations after they are made: listing them, cancelling them and rating the stay.*
+*Handles reservations after they are made: listing them and cancelling them.*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Cancel a reservation for the entrant, then send the notification | ReservationRepository, NotificationService, ReservationDetailsScreen |
 | List an entrant's Active and Past reservations, and an owner's Active, Past and Cancelled ones | ReservationRepository, Reservation, MyReservationsScreen, OwnerReservationsScreen |
-| Let an entrant rate a completed stay | Rating, CampsiteRepository |
 
 ### OwnerReservationDetailsController
 
@@ -400,6 +407,17 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Load one reservation by ID, but only if it belongs to this device's user | Reservation, ReservationRepository, DeviceIdentityManager, ReservationDetailsScreen |
 | Load the reservation's campsite for its name, address and photo | Campsite, CampsiteRepository, ReservationDetailsScreen |
 | Give the screen the dates, group size, total price and reservation number, or an error if loading failed | Reservation, ReservationDetailsScreen |
+
+### RateCampsiteController
+
+*Handles rating a campsite after a completed stay (US 01.13.01, mockup E09).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Check whether the entrant has a completed stay at the campsite to see if they are eligible to rate | Reservation, ReservationRepository |
+| Load the entrant's existing rating if one exists | Rating, RatingRepository |
+| Track the selected star count (1 to 5 stars) | RateCampsiteDialog |
+| Save or replace the rating and update the campsite's average rating in the same transaction | RatingRepository, RateCampsiteDialog |
 
 ### CsvExporter
 
