@@ -8,7 +8,7 @@
 
 - **Model:** [UserProfile](#userprofile) · [Campsite](#campsite) · [AvailabilityCalendar](#availabilitycalendar) · [Lottery](#lottery) · [LotteryEntry](#lotteryentry) · [Reservation](#reservation) · [Notification](#notification) · [Message](#message) · [Rating](#rating) · [ImageAsset](#imageasset)
 - **Data:** [ProfileRepository](#profilerepository) · [CampsiteRepository](#campsiterepository) · [RatingRepository](#ratingrepository) · [LotteryRepository](#lotteryrepository) · [ReservationRepository](#reservationrepository) · [NotificationRepository](#notificationrepository) · [MessageRepository](#messagerepository) · [ImageRepository](#imagerepository) · [PhotoReader](#photoreader)
-- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)
+- **Controllers:** [DeviceIdentityManager](#deviceidentitymanager) · [ProfileController](#profilecontroller) · [CampsiteSearchController](#campsitesearchcontroller) · [CampsiteDetailsController](#campsitedetailscontroller) · [CampsiteController](#campsitecontroller) · [OwnerCampsiteController](#ownercampsitecontroller) · [AvailabilityController](#availabilitycontroller) · [LotteryController](#lotterycontroller) · [LotteryDetailsController](#lotterydetailscontroller) · [WaitingListController](#waitinglistcontroller) · [LotteryDrawer](#lotterydrawer) · [DrawAndNotifyWorker](#drawandnotifyworker) · [ReserveController](#reservecontroller) · [ReservationController](#reservationcontroller) · [OwnerReservationDetailsController](#ownerreservationdetailscontroller) · [ReservationDetailsController](#reservationdetailscontroller) · [RateCampsiteController](#ratecampsitecontroller) · [CsvExporter](#csvexporter) · [NotificationService](#notificationservice) · [NotificationsController](#notificationscontroller) · [MessageController](#messagecontroller) · [AdminController](#admincontroller) · [DeletionService](#deletionservice)  · [MyCampsitesController](#mycampsitescontroller) · [DeleteProfileController](#deleteprofilecontroller) · [SendNotificationController](#sendnotificationcontroller) · [SentNotificationsController](#sentnotificationscontroller)
 - **Views:** [Screens in the storyboard](#screens-in-the-storyboard) · [MainActivity](#mainactivity) · [HomeScreen](#homescreen) · [MyReservationsScreen](#myreservationsscreen) · [MyCampsitesScreen](#mycampsitesscreen) · [NotificationsScreen](#notificationsscreen) · [ProfileScreen](#profilescreen) · [AdminHomeScreen](#adminhomescreen)
 
 ---
@@ -281,6 +281,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Turn notifications on or off | UserProfile, ProfileRepository, SettingsScreen |
 | Delete the profile after a confirmation | DeletionService, ProfileScreen |
 
+### DeleteProfileController
+
+*Handles deleting the current user's own profile (US 01.08.01).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Check whether the user owns any campsites so the confirmation dialog can warn them | CampsiteRepository, ProfileScreen |
+| Delete the profile and its associated data after confirmation | DeletionService |
+| Give the screen the deletion progress, success or error state | ProfileScreen |
+
 ### CampsiteSearchController
 
 *Turns the entrant's search text and filters into a ranked list of campsites.*
@@ -325,6 +335,16 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Load one campsite with all its saved details, and tell whether the current user owns it (only the owner can edit it) | Campsite, CampsiteRepository, OwnerCampsiteScreen |
 | Load the campsite's lotteries with their status and how many entrants joined or reserved each one | Lottery, LotteryEntry, LotteryRepository, OwnerCampsiteScreen |
+
+### MyCampsitesController
+
+*Handles the owner's My Campsites screen (O01).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the current user's own campsites | Campsite, CampsiteRepository |
+| Work out the lottery status of each campsite from its lotteries | Lottery, LotteryRepository |
+| Give the screen the campsite list, lottery status labels, loading and error states | MyCampsitesScreen |
 
 ### AvailabilityController
 
@@ -471,6 +491,27 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Listen to the user's inbox while the tab is open, newest first | Notification, NotificationService, NotificationsScreen |
 | When an item is opened, mark it as read and work out which screen it opens (Reserve, a reservation, a message thread or a campsite) | Notification, NotificationService |
+
+### SendNotificationController
+
+*Handles the owner's Send Notification screen (O12) for one lottery.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the waiting-list recipient information for the lottery | NotificationService |
+| Keep the message the owner types; refuse an empty or blank message | SendNotificationScreen |
+| Send the broadcast and report how many entrants received it, or an error if sending failed | NotificationService, SendNotificationScreen |
+| Keep the same batch ID when retrying a failed send, so nobody gets a second copy | NotificationService |
+
+### SentNotificationsController
+
+*Handles the owner's Sent Notifications screen (O13).*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the owner's sent broadcasts, newest first | NotificationService |
+| Give the screen each broadcast's message, time and recipient count | SentNotificationsScreen |
+| Give the screen the loading, empty and error states | SentNotificationsScreen |
 
 ### MessageController
 
