@@ -5,11 +5,35 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ## Entrant · Browsing and Joining (E01–E09)
 ![Entrant browsing and joining](images/UI-Mockups-1-Entrant-Browse-and-Join.png)
 
+### Screen Updates & Part 4 Features (E01–E09)
+- **E05 (Campsite Details):**
+  - **Full Promo Photo:** Features the campsite's full promo photo at the top (`FullPhoto`, US 02.01.02b), falling back to a nature placeholder when none is uploaded.
+  - **Open in Maps (`CampsiteMapButton`):** An "Open in Maps" button is displayed in the location section when the campsite has saved coordinates (US 02.01.02c, T-04). Tapping launches external maps; Android Back returns to the details screen.
+  - **Entrant Reviews (US 01.13.02):** Shows a "Reviews" section below details, newest first, with author display name (`ProfileRepository.getDisplayName`), star rating, formatted date, and review text.
+- **E09 (Rate & Review Dialog):**
+  - Updated from star-only (US 01.13.01) to include both 1–5 star selection and a written review text box (US 01.13.02).
+  - Selected stars default to 5 for a first rating. Re-rating replaces the existing rating and review text.
+
 ## Entrant · Winning and Reserving (E10–E16)
 ![Entrant winning and reserving](images/UI-Mockups-2-Entrant-Win-and-Reserve.png)
 
+### Screen Updates & Part 4 Features (E10–E16)
+- **E14b (My Reservations - Past Tab):**
+  - Completed reservations feature a "Completed" status chip (US 01.06.02).
+  - Eligible completed stays display a direct **"Rate"** button opening the Rate & Review dialog (E09) directly from reservation history (US 01.13.01, US 01.13.02).
+- **E15 (Reservation Details):**
+  - **Story Label:** Updated from legacy `W-02` to **US 01.14.01** (Message Owner).
+  - Includes a direct "Message Owner" action navigating to the conversation thread (E17).
+
 ## Entrant · Messages, Profile and Settings (E17–E21)
 ![Entrant messages, profile and settings](images/UI-Mockups-3-Entrant-Messages-Profile-Settings.png)
+
+### Screen Updates & Part 4 Features (E17–E21)
+- **E17 (Messages Screen):**
+  - **Story Label:** Updated from legacy `W-02` to **US 01.14.01** (Message Owner).
+  - Displays real-time two-way messaging between entrant and owner for the reservation.
+- **E18 (Profile Screen):**
+  - Story labels: **US 01.07.03** (Edit Profile details), **US 01.08.01** (Delete Profile), and **US 01.08.02** (Profile Photo upload and removal).
 
 ## Campsite Owner · Campsite Management (O01–O07)
 ![Owner campsite management](images/UI-Mockups-4-Owner-Campsite-Management.png)
