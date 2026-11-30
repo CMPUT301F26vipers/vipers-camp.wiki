@@ -26,6 +26,11 @@ Each storyboard starts from where that user begins: the entrant boards from app 
 ### Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations
 ![Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations](images/Storyboard-04-SSB2-Owner-Flows.png)
 
+*Part 4 Sequence Updates:*
+- **Owner Open in Maps (O04 $\rightarrow$ External Maps):** When coordinates are saved, tapping "Open in Maps" launches Google Maps via geo-URI; pressing Android Back returns cleanly to O04.
+- **Early Draw Sequence (O09 $\rightarrow$ Draw Confirmation $\rightarrow$ Results):** On Lottery Details (O09), the owner taps "Draw Now" $\rightarrow$ confirms in "Draw Now?" dialog $\rightarrow$ the draw runs, status transitions to Drawn, and the result summary ("Draw done: X of Y entrants won") is displayed.
+- **Multi-Campsite Picker (O08 / O10):** The campsite picker displays only the owner's active campsites. Other owners' campsites are excluded from multi-site lottery creation.
+
 ### Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications
 ![Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications](images/Storyboard-05-SSB2b-Owner-Flows-2.png)
 
