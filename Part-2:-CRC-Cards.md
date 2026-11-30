@@ -572,7 +572,7 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 
 | Responsibilities | Collaborators |
 |---|---|
-| List the user's own campsites with location and lottery status, or an empty state with an Add Campsite prompt; its `MyCampsitesController` loads them | CampsiteRepository, Campsite |
+| List the user's own campsites with location and real lottery status, or an empty state with an Add Campsite prompt; its `MyCampsitesController` loads them | CampsiteRepository, LotteryRepository, Campsite |
 | Open the Add Campsite form from the + button | CampsiteFormScreen |
 | Open a campsite's owner view when it is tapped | OwnerCampsiteScreen |
 | Open the owner's Reservations list and Sent notifications list from the buttons at the top | OwnerReservationsScreen, SentNotificationsScreen |
