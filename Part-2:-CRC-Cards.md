@@ -2,7 +2,7 @@
 
 > **Initial object-oriented analysis for Project Part 2.** This page covers the most important classes we expect to need. Names, responsibilities and collaborators will change as we build the app, and we will keep this page up to date.
 
-> **Updated for the half-way checkpoint.** While building, each screen got its own controller (for example `OwnerCampsiteController` for O04), so some responsibilities moved from the larger Part 2 cards to new, smaller ones. Responsibilities for stories that aren't built yet stay on the Part 2 cards until a story builds them. Small helper and result types (for example `FormMode`, `DrawResult`, `NotificationTarget`) don't get their own card; the card that uses them names them where it matters.
+> **Updated for the final checkpoint (Project Part 4).** These CRC cards describe the implemented classes, their responsibilities and collaborators. Responsibilities are split between models, repositories, controllers, shared services and screens. Small helper and result types (for example `FormMode`, `DrawResult`, `NotificationTarget`) do not get their own card; the card that uses them names them where it matters.
 
 ### Contents
 
@@ -39,7 +39,7 @@
 | Check that the required fields are filled in: name, address, region, maximum occupancy (a whole number of at least 1) and nightly price (0 or more) | — |
 | Know its optional promo image and optional map coordinates | ImageAsset |
 | Know its average rating and rating count ("No ratings yet" when the count is 0) | Rating |
-| Know whether it has been removed, so every list and search skips it | — |
+| Know whether it is being deleted or has been removed, so unavailable campsites can be excluded from relevant operations | — |
 
 ### AvailabilityCalendar
 
@@ -50,25 +50,27 @@
 | Know which nights the owner marked available | Campsite |
 | Mark a date range or a single night available or unavailable; refuse past nights and nights that are already reserved | — |
 | Know which nights are held by Confirmed reservations | Reservation |
+| Apply changes to open nights while preserving nights held by existing reservations | Reservation |
 | Tell which nights in a range are free (available and not reserved) | — |
 | Score how close the campsite's free nights are to the entrant's preferred dates | CampsiteSearchController |
 
 ### Lottery
 
-*One lottery: a registration period, a booking period and a draw for one or more campsites.*
+*One lottery: a registration period, a booking period and a draw for one or more campsites, including campsites shared by different owners.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Know its owner and the list of campsites it covers | UserProfile, Campsite |
+| Know its creator, participating owners, accepted campsites and pending campsite invitations | UserProfile, Campsite |
+| Distinguish participating ownership from creator privileges, and know whether creator access has been revoked | UserProfile |
 | Know the range of nights it offers | AvailabilityCalendar |
 | Tell which of its offered nights are still free to reserve (open, not booked and not past) | AvailabilityCalendar |
-| Know its registration and booking periods; check that registration ends after it starts and that booking starts after registration ends; when creating, also check that registration does not start in the past | — |
+| Know its registration and booking periods and validate their ordering | — |
 | Know the number of winners (at least 1) and the optional waiting-list limit | — |
-| Work out its status from the clock and whether the draw has run: Upcoming, Open, Drawn or Closed. The screens show Open as "Registration open" ("Lottery open" in lists) and Drawn as "Booking period" | — |
+| Work out its status from the clock and whether the draw has run: Upcoming, Open, Drawn or Closed | — |
 | Know when the draw ran | — |
 | Tell whether registration is open and how many waiting-list spots are left | LotteryEntry |
-| Tell whether it can still be edited (only until registration ends; the limit can never drop below the current number of entrants) | LotteryEntry |
-| Know whether it was removed together with its campsite | Campsite |
+| Tell whether it can still be edited or manually drawn, subject to creator access and lottery status | LotteryEntry |
+| Know whether it has been removed | — |
 
 ### LotteryEntry
 
@@ -96,7 +98,7 @@
 | Tell whether it is Active (Confirmed and check-out today or later) or Past (everything else: completed, cancelled or rejected stays) | — |
 | Tell whether it can be cancelled (Confirmed and check-in has not passed) | — |
 | Tell whether the stay can be rated (Confirmed and check-out has passed) | — |
-| Tell whether the entrant can message the campsite owner (`canMessageOwner`: Confirmed status and the entrant holds the reservation) | UserProfile, MessageController, ReservationDetailsScreen |
+| Tell whether the entrant can message the campsite owner (`canMessageOwner`: the entrant holds the reservation and its status is not Cancelled) | UserProfile, MessageController, ReservationDetailsScreen |
 
 ### Notification
 
@@ -105,8 +107,8 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Know its recipient, sender, campsite, lottery, reservation, title, message and time | UserProfile, Campsite, Lottery, Reservation |
-| Know its type: WON, NOT_SELECTED, RESERVATION_CONFIRMED, RESERVATION_CANCELLED, RESERVATION_REJECTED, OWNER_BROADCAST, NEW_MESSAGE or CAMPSITE_REMOVED | — |
-| Know what to open when tapped (the Reserve screen, a reservation, a message thread or a campsite) | Lottery, Reservation |
+| Know its type: WON, NOT_SELECTED, RESERVATION_CONFIRMED, RESERVATION_CANCELLED, RESERVATION_REJECTED, OWNER_BROADCAST, NEW_MESSAGE, CAMPSITE_REMOVED or LOTTERY_INVITE | — |
+| Know what to open when tapped: Reserve, Reservation Details, Messages, Campsite Details or Lottery Details | Lottery, Reservation, Campsite |
 | Know whether it has been read, and whether it has already been shown as a device notification | — |
 | Know its optional batch ID, which groups notifications from one owner broadcast so the owner's sent list and the admin log can show one row per send with its recipient count | — |
 | Reject an empty or blank owner message | — |
@@ -123,13 +125,14 @@
 
 ### Rating
 
-*One entrant's star rating and review of one campsite (US 01.13.01, US 01.13.02).*
+*One entrant's star rating and optional review of one campsite (US 01.13.01, US 01.13.02).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Know the campsite, the entrant, 1 to 5 stars, review text, creation time, and removed status | Campsite, UserProfile |
-| Use the ID `campsiteId_userId`, so rating and reviewing again replaces the old rating and review | RatingRepository, RateCampsiteController |
-| Validate that review text cannot be empty or blank, and check visible review eligibility | — |
+| Know the campsite, entrant, 1 to 5 stars, review text and creation time | Campsite, UserProfile |
+| Use the ID `campsiteId_userId`, so rating and reviewing again replaces the existing record | RatingRepository, RateCampsiteController |
+| Track rating removal (`ratingRemoved`) and review removal (`reviewRemoved`) separately | — |
+| Determine whether a review is visible and whether an administrator can remove a rating or review | — |
 
 ### ImageAsset
 
@@ -172,37 +175,41 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Search campsites by name prefix, ignoring case and skipping removed campsites | Campsite, CampsiteSearchController |
 | List one owner's campsites, and list all campsites for admins | Campsite, MyCampsitesController, AdminController |
 | Load one campsite by ID | Campsite, CampsiteController, CampsiteDetailsController, OwnerCampsiteController, ReserveController, ReservationDetailsController |
-| Read and save the availability calendar | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
-| Mark a campsite as removed | Campsite, DeletionService |
+| Read availability calendars and observe changes in real time (`observeAvailability`) | AvailabilityCalendar, AvailabilityController, CampsiteSearchController, LotteryController, ReserveController |
+| Save changes to open nights in a transaction (`saveOpenNights`), preserving existing reservation holds | AvailabilityCalendar, AvailabilityController |
+| Mark a campsite as being deleted, and mark it as removed after cleanup | Campsite, DeletionService |
 | Clear a campsite's image reference only if it matches the image being removed, and delete that image in the same transaction | Campsite, ImageAsset, DeletionService |
 
 ### RatingRepository
 
-*Reads and writes campsite ratings and reviews in Firestore, and updates campsite rating totals in a transaction (US 01.13.01, US 01.13.02).*
+*Reads and writes campsite ratings and reviews in Firestore, and updates campsite rating totals in a transaction (US 01.13.01, US 01.13.02, US 03.09.01, US 03.10.01).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load an entrant's rating for a campsite, or all ratings and reviews for a campsite | Rating, RateCampsiteController, CampsiteDetailsController |
+| Load an entrant's active rating, or list ratings and reviews for a campsite, excluding removed ratings by default | Rating, RateCampsiteController, CampsiteDetailsController |
 | Save or replace an entrant's rating (1–5 stars) and optional review text using the ID `campsiteId_userId`, and update the campsite's ratingSum and ratingCount in the same transaction | Rating, Campsite, RateCampsiteController |
-| Remove a rating, updating ratingSum and ratingCount in the same transaction | Rating, Campsite, CampsiteDetailsController |
-| Remove a review, marking reviewRemoved = true while keeping the star rating (US 03.10.01) | Rating, CampsiteDetailsController |
+| Remove a rating by setting `ratingRemoved = true`, updating ratingSum and ratingCount in the same transaction | Rating, Campsite, CampsiteDetailsController |
+| Remove a review by setting `reviewRemoved = true`, hiding the review text while preserving the star rating and campsite rating totals | Rating, CampsiteDetailsController |
 
 ### LotteryRepository
 
-*Reads and writes lotteries and their waiting-list entries in Firestore, including the join and draw transactions.*
+*Reads and writes lotteries and their waiting-list entries in Firestore, including invitation, membership, join and draw transactions.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Save new and edited lotteries; list a campsite's lotteries and find its active one | Lottery, LotteryController, CampsiteDetailsController, OwnerCampsiteController, CampsiteSearchController, MyCampsitesScreen |
+| Save new and edited lotteries; list a campsite's lotteries and find its active ones | Lottery, LotteryController, CampsiteDetailsController, OwnerCampsiteController, CampsiteSearchController, MyCampsitesController |
+| Save cross-owner campsite invitations and their associated notifications | Lottery, Campsite, Notification |
+| Accept an invitation in a transaction that validates ownership, availability and lottery eligibility before adding the campsite | Lottery, Campsite, AvailabilityCalendar, Notification, LotteryDetailsController |
+| Remove a participating owner's campsite and update lottery ownership | Lottery, Campsite, LotteryDetailsController, DeletionService |
+| Find lotteries by creator or pending campsite invitation, and revoke creator access when necessary | Lottery, DeletionService |
 | Load the current user's entry for a lottery, if there is one | LotteryEntry, CampsiteDetailsController, LotteryDetailsController, ReserveController |
-| Add an entry in a transaction that refuses duplicates, a full waiting list, and joins outside the registration period | LotteryEntry, Lottery, LotteryDetailsController |
+| Add an entry in a transaction that refuses duplicates, a full waiting list, ineligible owners and joins outside the registration period | LotteryEntry, Lottery, LotteryDetailsController |
 | Delete a Waiting entry | LotteryEntry, LotteryDetailsController |
-| Listen to a waiting list in real time | LotteryEntry, WaitingListController, NotificationService |
-| Set a Won entry to Declined in a transaction, so a win is declined only once | LotteryEntry, ReserveController |
+| Observe lottery membership and waiting-list entries in real time | Lottery, LotteryEntry, WaitingListController |
 | Find lotteries whose registration has ended but whose draw has not run | Lottery, DrawAndNotifyWorker |
-| Find Won entries whose booking period has ended | LotteryEntry, Lottery, DrawAndNotifyWorker |
-| Run the draw transaction: check the draw has not already run, write every entry's status, mark the lottery Drawn and record when the draw ran | Lottery, LotteryEntry, LotteryDrawer |
-| Run the replacement transaction: mark the chosen Lost entry Won, at most once per decline | LotteryEntry, LotteryDrawer |
+| Close registration after checking creator privileges for a manual draw | Lottery, LotteryDrawer |
+| Commit the draw transaction safely, preventing duplicate draws | Lottery, LotteryEntry, LotteryDrawer |
+| Atomically decline a win and promote an eligible Lost entrant if one is available | LotteryEntry, LotteryDrawer, ReserveController |
 | Mark lotteries and entries as removed | Lottery, LotteryEntry, DeletionService |
 
 ### ReservationRepository
@@ -277,7 +284,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Provide the repositories used by the app, allowing fake repositories in tests | Repository interfaces |
-| Provide the shared services and device identity used by controllers | DeviceIdentityManager, NotificationService, DeletionService, LotteryDrawer |
+| Provide the shared services and device identity used throughout the app | DeviceNotifier, DeviceIdentityManager, DueDraws, LotteryDrawer, DeletionService |
 
 ### DeviceIdentityManager
 
@@ -320,19 +327,19 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Combine the filters with the search text; clear all filters | — |
 | Give the Home screen the result list, result count and loading or empty state | HomeScreen |
 | Mark which results have an active lottery | LotteryRepository |
-| Score each result from 0 to 100% (free requested nights 50%, preferred tags 30%, rating 20%) and sort by best match; the score is a pure function, so it is easy to unit test | Campsite, AvailabilityCalendar |
+| Score each result from 0 to 100% (free requested nights 40%, date proximity 10%, preferred tags 30%, rating 20%) and sort by best match; the score is a pure function, so it is easy to unit test | Campsite, AvailabilityCalendar |
 
 ### CampsiteDetailsController
 
-*Handles the entrant's Campsite Details screen (E05) for one campsite.*
+*Handles the entrant's Campsite Details screen (E05) for one campsite, including admin rating and review moderation.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load one campsite by ID for an entrant; a removed campsite shows "Campsite not found" | Campsite, CampsiteRepository, CampsiteDetailsScreen |
-| Find the campsite's lottery that is open for registration, with its deadline | Lottery, LotteryRepository, CampsiteDetailsScreen |
-| Tell whether this entrant has joined, whether the waiting list is full and whether they can join (not their own campsite, not drawn yet); Join opens the lottery's details | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
-| Load entrant reviews for the campsite, sorted newest first, showing author name, stars, date, and text while excluding removed reviews (US 01.13.02) | Rating, RatingRepository, ProfileRepository, CampsiteDetailsScreen |
-| Remove a rating as an admin, updating the average in a transaction (US 03.09.01) | Rating, RatingRepository, CampsiteRepository, CampsiteDetailsScreen |
+| Load one campsite by ID; a removed campsite shows "Campsite not found" | Campsite, CampsiteRepository, CampsiteDetailsScreen |
+| Find the relevant lottery, prioritizing an active win when one exists, and list additional open lotteries covering the campsite | Lottery, LotteryEntry, LotteryRepository, CampsiteDetailsScreen |
+| Tell whether the entrant has joined, whether the waiting list is full and whether they can join, accounting for shared lottery ownership | LotteryEntry, Lottery, LotteryRepository, LotteryDetailsScreen |
+| Load entrant reviews for the campsite, sorted newest first, showing author name, stars, date and text while excluding removed reviews | Rating, RatingRepository, ProfileRepository, CampsiteDetailsScreen |
+| Remove a rating as an admin, updating the campsite's rating totals through the repository (US 03.09.01) | Rating, RatingRepository, CampsiteDetailsScreen |
 | Remove a review as an admin after confirmation, hiding the review text while keeping the star rating (US 03.10.01) | Rating, RatingRepository, CampsiteDetailsScreen |
 
 ### CampsiteController
@@ -353,6 +360,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 |---|---|
 | Load one campsite with all its saved details, and tell whether the current user owns it (only the owner can edit it) | Campsite, CampsiteRepository, OwnerCampsiteScreen |
 | Load the campsite's lotteries with their status and how many entrants joined or reserved each one | Lottery, LotteryEntry, LotteryRepository, OwnerCampsiteScreen |
+| Generate and save the campsite's QR code so entrants can scan it to open the campsite's details (US 02.02.01) | Campsite, OwnerCampsiteScreen |
 
 ### MyCampsitesController
 
@@ -370,40 +378,51 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load one campsite's availability calendar | CampsiteRepository, AvailabilityCalendar, AvailabilityScreen |
+| Observe the campsite's availability calendar in real time while the screen is active | CampsiteRepository, AvailabilityCalendar, AvailabilityScreen |
 | Open or close a single night or a date range as the owner taps; refuse past and booked nights and say why | AvailabilityCalendar, AvailabilityScreen |
-| Save the open nights, reading the calendar again first so booked nights stay booked and open | CampsiteRepository, AvailabilityCalendar |
+| Keep unsaved availability changes separate from reservation holds so booking and cancellation updates do not erase the owner's edits | AvailabilityCalendar, AvailabilityScreen |
+| Save the owner's changes through a transaction that preserves existing reservation holds | CampsiteRepository, AvailabilityCalendar |
+| Give the screen its loading, saving, success and error states | AvailabilityScreen |
 
 ### LotteryController
 
-*Handles the Create Lottery and Edit Lottery form.*
+*Handles the Create Lottery and Edit Lottery form, including shared lotteries with other campsite owners.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Validate and create a lottery for one or more of the owner's own campsites | Lottery, LotteryRepository, LotteryFormScreen |
-| Edit a lottery while registration is open; after that, explain that it is read-only | Lottery, LotteryFormScreen |
+| Validate and create a lottery for one or more of the creator's own campsites | Lottery, Campsite, CampsiteRepository, LotteryRepository, LotteryFormScreen |
+| Load eligible campsites belonging to other owners for optional invitations | CampsiteRepository, LotteryFormScreen |
+| Track selected campsites, new invitations, pending invitations and accepted co-owner campsites | Lottery, Campsite, LotteryFormScreen |
+| Check offered nights against campsite availability and validate the lottery's periods and waiting-list capacity | AvailabilityCalendar, Lottery, CampsiteRepository |
+| Allow the creator to edit an eligible lottery and explain when it becomes read-only | Lottery, LotteryRepository, LotteryFormScreen |
+| Submit creator campsite selections and new invitations without overwriting concurrent co-owner membership changes | LotteryRepository |
 
 ### LotteryDetailsController
 
-*Handles the Lottery Details screen (O09) for one lottery, including joining, leaving and drawing its waiting list.*
+*Handles the Lottery Details screen (O09), including waiting-list participation, shared ownership, invitations and manual draws.*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Give the screen one lottery's nights, periods, number of winners, status and waiting-list count | Lottery, LotteryRepository, LotteryDetailsScreen |
-| Determine the current user's ownership and waiting-list status | Lottery, LotteryEntry, LotteryRepository |
+| Determine the current user's creator privileges, co-owner access and waiting-list status | Lottery, LotteryEntry, LotteryRepository |
+| Load accepted campsites and pending campsite invitations | Campsite, CampsiteRepository, LotteryRepository |
 | Join the waiting list after checking registration eligibility, capacity and group size against the covered campsites | LotteryEntry, Campsite, CampsiteRepository, LotteryRepository |
 | Leave the waiting list before the draw | LotteryEntry, LotteryRepository, LotteryDetailsScreen |
-| Check whether the owner can draw the lottery and run the draw when requested | Lottery, LotteryDrawer |
-| Refresh the lottery details after joining, leaving or drawing, and report success or errors | LotteryDetailsScreen |
+| Accept a campsite invitation after checking its eligibility | NotificationRepository, CampsiteRepository, LotteryRepository |
+| Allow participating owners to remove their own campsites from the shared lottery, subject to ownership and lottery restrictions | Lottery, Campsite, LotteryRepository |
+| Check creator privileges and lottery eligibility before running a manual draw | Lottery, LotteryDrawer |
+| Refresh the lottery details after actions and report success or errors | LotteryDetailsScreen |
 
 ### WaitingListController
 
-*Handles the owner's Waiting List screen (O11) for one lottery.*
+*Handles the owner's Waiting List screen (O11) for one lottery, including shared lotteries.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Load the lottery and listen to its entries, so the list updates live as entrants join, leave or get their draw result | Lottery, LotteryEntry, LotteryRepository, WaitingListScreen |
+| Check whether the current user has permission to view the lottery's waiting list | Lottery, LotteryRepository |
+| Observe the lottery and its entries so the list updates live as entrants join, leave or get their draw result | Lottery, LotteryEntry, LotteryRepository, WaitingListScreen |
 | Give each entrant's name, group size, join time and status, and how many joined out of the limit | ProfileRepository, WaitingListScreen |
+| Stop observing entries and clear the waiting list if the user's ownership access is revoked | LotteryRepository, WaitingListScreen |
 
 ### LotteryDrawer
 
@@ -412,7 +431,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Randomly pick the set number of winners from eligible WAITING entries and mark the remaining entrants LOST | Lottery, LotteryEntry |
-| Close registration before running an owner's manual draw | LotteryRepository, LotteryDetailsController |
+| Close registration before running a manual draw, checking that the caller has creator privileges | LotteryRepository, LotteryDetailsController |
 | Stage and commit the draw results safely, preventing multiple devices from committing different draws | LotteryRepository |
 | Reconcile entry statuses and notifications after a committed draw, allowing interrupted operations to finish safely | LotteryRepository, NotificationService |
 | Close a lottery with an empty waiting list, with no winners and no error | Lottery |
@@ -427,7 +446,6 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Find lotteries whose registration has ended and start their draw; never start one early | LotteryRepository, LotteryDrawer |
-| Mark unused wins EXPIRED once the booking period ends | LotteryEntry, LotteryRepository |
 | Show new inbox items as Android notifications, at most once each, skipping users who opted out | NotificationService, NotificationRepository |
 
 ### ReserveController
@@ -504,6 +522,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Give the Notifications tab the user's live inbox, and mark items as read | NotificationRepository, NotificationsController |
 | Send reservation rejection notifications, including the reason | Reservation, NotificationRepository |
 | Find waiting-list recipients and send a non-empty owner broadcast, using a batch ID to avoid duplicates on retries | LotteryRepository, NotificationRepository, SendNotificationController |
+| Build lottery invitation notifications with deterministic IDs for invited campsite owners | Lottery, Campsite, Notification, LotteryRepository |
 | Load an owner's sent broadcasts with their recipient counts and campsite details | NotificationRepository, LotteryRepository, CampsiteRepository, SentNotificationsController |
 | Tell the other side about a new message | Message, MessageController |
 | Tell affected entrants when a policy-violating owner is removed, including the optional reason | DeletionService |
@@ -526,7 +545,7 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Listen to the user's inbox while the tab is open, newest first | Notification, NotificationService, NotificationsScreen |
-| When an item is opened, mark it as read and work out which screen it opens (Reserve, a reservation, a message thread or a campsite) | Notification, NotificationService |
+| When an item is opened, mark it as read and work out which screen it opens (Reserve, Reservation Details, Messages, Campsite Details or Lottery Details) | Notification, NotificationService |
 
 ### SendNotificationController
 
@@ -582,8 +601,9 @@ Each repository gets its Firestore or Storage instance passed in, so tests can u
 | Responsibilities | Collaborators |
 |---|---|
 | Delete a profile and its image, remove its active lottery entries, cancel its active reservations and remove the campsites it owns | ProfileRepository, LotteryRepository, ReservationRepository, CampsiteRepository |
-| Remove a campsite and its image, cancel its active reservations and notify affected entrants | CampsiteRepository, ImageRepository, ReservationRepository, NotificationService |
-| Update or remove affected lotteries and their entries when a campsite is removed | LotteryRepository, CampsiteRepository |
+| Mark a campsite as being deleted before cleaning up its active reservations, lottery associations and image | CampsiteRepository, ReservationRepository, LotteryRepository, ImageRepository |
+| Remove affected pending invitations and detach removed campsites from shared lotteries | LotteryRepository, CampsiteRepository |
+| Retire lotteries that can no longer continue, revoke creator access when necessary and preserve eligible booking opportunities for existing winners | Lottery, LotteryRepository, CampsiteRepository |
 | Remove a policy-violating owner and their campsites, notifying affected entrants and reservation holders with an optional reason | ProfileRepository, CampsiteRepository, NotificationService |
 | Remove an image and atomically clear its associated profile or campsite image reference if it still matches | ImageAsset, ImageRepository, ProfileRepository, CampsiteRepository |
 | Preserve past reservations and existing message logs | ReservationRepository |
@@ -601,22 +621,22 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 | E01 | `WelcomeScreen` | Welcome | [DeviceIdentityManager](#deviceidentitymanager), [MainActivity](#mainactivity), [ProfileController](#profilecontroller) |
 | E02, E02b, E02c, A00 | `HomeScreen` | Home (Searching, No Results, Admin View) | Own card |
 | E04 | — | Scan QR Code: the Google code scanner's own screen, so no class of ours; `MainActivity` starts it | — |
-| E05, E05b, E07, E07b, A10 | `CampsiteDetailsScreen` | Campsite Details (No Lottery, Joined, Not Selected, Admin Ratings View) | [CampsiteDetailsController](#campsitedetailscontroller), [AdminController](#admincontroller), [HomeScreen](#homescreen), [MainActivity](#mainactivity), [NotificationsScreen](#notificationsscreen), [ReservationController](#reservationcontroller) |
+| E05, E05b, E07, E07b, A10 | `CampsiteDetailsScreen` | Campsite Details (No Lottery, Joined, Not Selected, Admin Ratings View) | [CampsiteDetailsController](#campsitedetailscontroller), [HomeScreen](#homescreen), [MainActivity](#mainactivity), [NotificationsScreen](#notificationsscreen) |
 | E10 | `NotificationsScreen` | Notifications | Own card |
 | E11 | `ReserveScreen` | Reserve | [NotificationsScreen](#notificationsscreen), [ReserveController](#reservecontroller) |
 | E13 | `ReserveScreen` (shown as `ReservationConfirmationDialog`) | Reservation Confirmed | [ReserveController](#reservecontroller) |
 | E14, E14b | `MyReservationsScreen` | My Reservations (Past) | Own card |
 | E15, E15b, E15c | `ReservationDetailsScreen` | Reservation Details (Cancelled, Rejected) | [CsvExporter](#csvexporter), [MyReservationsScreen](#myreservationsscreen), [NotificationsScreen](#notificationsscreen), [ReservationDetailsController](#reservationdetailscontroller), [MessageController](#messagecontroller) |
-| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen), [ReservationDetailsController](#reservationdetailscontroller) |
+| E17 | `MessagesScreen` | Messages | [MessageController](#messagecontroller), [NotificationsScreen](#notificationsscreen), [ReservationDetailsController](#reservationdetailscontroller), [OwnerReservationDetailsController](#ownerreservationdetailscontroller) |
 | E18, E18b | `ProfileScreen` | Profile (Saved) | Own card |
 | E20, E20b | `SettingsScreen` | Settings (Notifications Off) | [ProfileController](#profilecontroller), [ProfileScreen](#profilescreen) |
 | E21 | `PolicyScreen` | Policy | [ProfileScreen](#profilescreen) |
 | O01 | `MyCampsitesScreen` | My Campsites | Own card, [MyCampsitesController](#mycampsitescontroller) |
 | O02, O05 | `CampsiteFormScreen` | Add Campsite, Edit Campsite | [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
-| O04 | `OwnerCampsiteScreen` | Owner Campsite | [OwnerCampsiteController](#ownercampsitecontroller), [CampsiteController](#campsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
+| O04 | `OwnerCampsiteScreen` | Owner Campsite | [OwnerCampsiteController](#ownercampsitecontroller), [MyCampsitesScreen](#mycampsitesscreen) |
 | O07 | `AvailabilityScreen` | Availability | [AvailabilityController](#availabilitycontroller) |
 | O08, O10 | `LotteryFormScreen` | Create Lottery, Edit Lottery | [LotteryController](#lotterycontroller) |
-| O09 | `LotteryDetailsScreen` | Lottery Details | [LotteryDetailsController](#lotterydetailscontroller), [CampsiteDetailsController](#campsitedetailscontroller) |
+| O09 | `LotteryDetailsScreen` | Lottery Details | [LotteryDetailsController](#lotterydetailscontroller), [CampsiteDetailsController](#campsitedetailscontroller), [NotificationsScreen](#notificationsscreen) |
 | O11 | `WaitingListScreen` | Waiting List | [WaitingListController](#waitinglistcontroller) |
 | O12 | `SendNotificationScreen` | Send Notification | [SendNotificationController](#sendnotificationcontroller), [NotificationService](#notificationservice) |
 | O13 | `SentNotificationsScreen` | Sent Notifications | [MyCampsitesScreen](#mycampsitesscreen), [SentNotificationsController](#sentnotificationscontroller), [NotificationService](#notificationservice) |
@@ -681,13 +701,13 @@ Every screen in our storyboard is shown inside `MainActivity`. The six tab scree
 
 ### NotificationsScreen
 
-*The Notifications tab: the user's inbox of lottery results, reservation updates and owner messages.*
+*The Notifications tab: the user's inbox of lottery results, lottery invitations, reservation updates and owner messages.*
 
 | Responsibilities | Collaborators |
 |---|---|
 | Show the inbox newest first, with type, campsite, text, time and unread marks, or an empty state | NotificationsController, Notification |
 | Mark an item as read when it is opened | NotificationsController |
-| Open the linked screen: Reserve for a win, Reservation Details for a reservation update (such as a rejection), Messages for a new message, and Campsite Details otherwise | ReserveScreen, ReservationDetailsScreen, MessagesScreen, CampsiteDetailsScreen |
+| Open the linked screen: Reserve for a win, Reservation Details for a reservation update, Messages for a new message, Lottery Details for a lottery invitation, or Campsite Details when a campsite target is available | ReserveScreen, ReservationDetailsScreen, MessagesScreen, LotteryDetailsScreen, CampsiteDetailsScreen |
 
 ### ProfileScreen
 
