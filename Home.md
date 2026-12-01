@@ -11,8 +11,6 @@
 - [[Team Meeting 5|Team-Meeting-5:-Status-and-Half-Way-Checkpoint]]
 - [[Team Meeting 6|Team-Meeting-6:-Part-3-Demo]]
 - [[Team Meeting 7|Team-Meeting-7:-Part-4-Demo-Planning]]
-- [[Match Score|Match-Score]]
-- [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]]
 
 </details>
 
@@ -57,5 +55,7 @@
 <summary><b>Project Part 4</b></summary>
 
 - [[Weekly Breakdown|Part-4:-Weekly-Breakdown]]
+- [[UML Class Diagrams|Part-3:-UML-Class-Diagrams]]
+- [[Match Score|Match-Score]]
 
 </details>
