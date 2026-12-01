@@ -18,6 +18,8 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 ![Entrant winning and reserving](images/UI-Mockups-2-Entrant-Win-and-Reserve.png)
 
 ### Screen Updates & Part 4 Features (E10–E16)
+- **E10 (Notifications Screen):**
+  - **Cross-Owner Lottery Invitations (US 02.04.08):** Owners receive a lottery invitation (`LOTTERY_INVITE`) when another owner invites their campsite to a shared lottery. Tapping the notification opens Lottery Details (O09), where the invited owner can accept the invitation.
 - **E14b (My Reservations - Past Tab):**
   - Completed reservations feature a "Completed" status chip (US 01.06.02).
   - Eligible completed stays display a direct **"Rate"** button opening the Rate & Review dialog (E09) directly from reservation history (US 01.13.01, US 01.13.02).
@@ -48,11 +50,15 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 
 ### Screen Updates & Part 4 Features (O08–O16)
 - **O08 & O10 (Create Lottery & Edit Lottery):**
-  - **Owned Campsites Only (US 02.04.02):** Multi-campsite lotteries only permit selection from campsites owned by the current owner. Other owners' campsites are excluded from the picker and validated on save.
+  - **Multiple Owned Campsites (US 02.04.02):** Owners can select multiple active campsites they own to include in one lottery.
+  - **Cross-Owner Lotteries (US 02.04.08):** The "Invite Other Owners' Campsites (Optional)" section allows the creator to invite campsites owned by other users. Invited campsites remain pending until their owners accept the invitation.
+  - **Accepted Co-Owner Campsites:** The edit form displays accepted co-owner campsites separately. Only the lottery creator can edit the lottery or invite additional campsites.
 - **O09 (Lottery Details Screen):**
-  - **Draw Now Action (US 02.05.01a):** An owner can run the draw early before registration deadline. A "Draw Now" button is available while registration is open and the lottery has not yet been drawn.
+  - **Lottery Invitation (US 02.04.08):** Invited owners see a "Lottery Invitation" card with an "Accept Invite" action. Acceptance validates campsite ownership and availability before adding the campsite to the shared lottery.
+  - **Shared Ownership:** Participating owners can view the shared waiting list, send notifications and remove their own campsites. Removing their last campsite revokes their co-owner access.
+  - **Draw Now Action (US 02.05.01a):** The lottery creator can run the draw early before the registration deadline. A "Draw Now" button is available while registration is open and the lottery has not yet been drawn.
   - **Draw Confirmation Dialog:** Tapping "Draw Now" displays a "Draw Now?" confirmation dialog warning that registration will close and winners will be picked immediately.
-  - **Post-Draw Summary Banner:** Once drawn, the screen updates with a result line (e.g. "Draw done: 2 of 3 entrants won") and unlocks the Waiting List (O11) and notification broadcast actions (O12).
+  - **Post-Draw Summary Banner:** Once drawn, the screen updates with a result line (e.g. "Draw done: 2 of 3 entrants won"). Participating owners can view the Waiting List (O11) and send notification broadcasts (O12).
 
 ## Admin (A00–A10)
 ![Admin screens](images/UI-Mockups-6-Admin.png)
@@ -65,8 +71,8 @@ Mockups of every screen in the app, grouped by user. Each screen shows its name,
 - **A09 / A09b (Notification Log & Message Log Conversation):** System logs displaying chronological notifications across the app and full entrant-owner conversation threads for any reservation.
 - **A10 (Campsite Moderation · Remove Ratings & Reviews):**
   - When an administrator views `CampsiteDetailsScreen` (mockup E05/A10), moderation controls become visible:
-    1. **Ratings Section (US 03.09.01):** Displays all entrant ratings with author name, stars (1–5), and a "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_rating`), which subtracts the stars from `ratingSum` and decrements `ratingCount` in an atomic transaction.
-    2. **Reviews Moderation (US 03.10.01):** Each review card displays an individual "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_review`), soft-deleting the review (`removed = true`) to take down offensive text while leaving the entrant's star rating and campsite averages intact.
+    1. **Ratings Section (US 03.09.01):** Displays active entrant ratings with author name, stars (1–5), and a "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_rating`), which marks the rating as removed (`ratingRemoved = true`), subtracts the stars from `ratingSum` and decrements `ratingCount` in an atomic transaction.
+    2. **Reviews Moderation (US 03.10.01):** Each visible review card displays an individual "Remove" button. Tapping "Remove" opens the confirmation dialog (`dialog_remove_review`), soft-deleting the review (`reviewRemoved = true`) to take down offensive text while leaving the entrant's star rating and campsite averages intact.
 
 ## Stories without their own screen
 - US 02.05.01a and 02.05.01b (the random draw, which starts automatically when registration closes) and T-12 (the replacement draw) run in the background. Their results appear on the Waiting List (O11) and in Notifications (E10).
