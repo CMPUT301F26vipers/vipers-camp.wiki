@@ -20,7 +20,7 @@ What the team, and each member, planned and did in each week of Project Part 4 (
 | 1 | Nov 7 – 13 | Read the Part 3 feedback, add the new course stories to the backlog and plan the rounds | No lab (reading week) | Planning only |
 | 2 | Nov 14 – 20 | Round 1: the stories other stories depend on (reservations, opt-out, photos, CI) | Nov 18: [[Team Meeting 6|Team-Meeting-6:-Part-3-Demo]] (Part 3 demo) | 10 pull requests merged |
 | 3 | Nov 21 – 27 | Rounds 2 and 3: messaging, QR codes, the automatic draw, admin browsing, profile photo and delete | Nov 25: [[Team Meeting 7|Team-Meeting-7:-Part-4-Demo-Planning]] (Part 4 demo planning) | 18 pull requests merged |
-| 4 | Nov 28 – Dec 4 | Admin removal, reviews and ratings, past and cancelled reservations, and the final deliverables | Dec 2 lab | 15 pull requests merged so far |
+| 4 | Nov 28 – Dec 4 | Admin removal, reviews and ratings, past and cancelled reservations, and the final deliverables | Dec 2 lab | 21 pull requests merged so far |
 
 ---
 
@@ -135,11 +135,14 @@ _No merged pull requests this week:_ Felix, Angad, Ihsan (stories still in progr
 
 ### Shail (Shail2597)
 - [#158](https://github.com/CMPUT301F26vipers/vipers-camp/pull/158) Choose campsite and dates in a multi-campsite lottery (01.04.02) ([#56](https://github.com/CMPUT301F26vipers/vipers-camp/issues/56))
+- [#174](https://github.com/CMPUT301F26vipers/vipers-camp/pull/174) List campsites with other owners in one lottery (02.04.08) ([#127](https://github.com/CMPUT301F26vipers/vipers-camp/issues/127))
+- [#181](https://github.com/CMPUT301F26vipers/vipers-camp/pull/181) Refresh booked campsite dates on resume (02.06.01) ([#22](https://github.com/CMPUT301F26vipers/vipers-camp/issues/22))
 
 ### Angad (AngadChahal21)
 - [#167](https://github.com/CMPUT301F26vipers/vipers-camp/pull/167) Remove Campsites (Admin) (03.01.01) ([#29](https://github.com/CMPUT301F26vipers/vipers-camp/issues/29))
 - [#170](https://github.com/CMPUT301F26vipers/vipers-camp/pull/170) Remove Profiles (Admin) (03.02.01) ([#31](https://github.com/CMPUT301F26vipers/vipers-camp/issues/31))
 - [#172](https://github.com/CMPUT301F26vipers/vipers-camp/pull/172) Remove Images (Admin) (03.03.01) ([#34](https://github.com/CMPUT301F26vipers/vipers-camp/issues/34))
+- [#180](https://github.com/CMPUT301F26vipers/vipers-camp/pull/180) Remove Policy-Violating Owners (Admin) (03.07.01) ([#54](https://github.com/CMPUT301F26vipers/vipers-camp/issues/54))
 
 ### Ihsan (Ihsan-A14)
 - [#163](https://github.com/CMPUT301F26vipers/vipers-camp/pull/163) Show real lottery status on My Campsites (02.03.01) ([#141](https://github.com/CMPUT301F26vipers/vipers-camp/issues/141))
@@ -148,19 +151,22 @@ _No merged pull requests this week:_ Felix, Angad, Ihsan (stories still in progr
 - [#168](https://github.com/CMPUT301F26vipers/vipers-camp/pull/168) Rate a campsite after completed stay (01.13.01) ([#49](https://github.com/CMPUT301F26vipers/vipers-camp/issues/49))
 - [#173](https://github.com/CMPUT301F26vipers/vipers-camp/pull/173) Show real lottery status on My Campsites (02.03.01) ([#141](https://github.com/CMPUT301F26vipers/vipers-camp/issues/141))
 - [#179](https://github.com/CMPUT301F26vipers/vipers-camp/pull/179) Fix compilation in MyCampsitesControllerTest after the CampsiteRepository update ([#141](https://github.com/CMPUT301F26vipers/vipers-camp/issues/141))
+- [#175](https://github.com/CMPUT301F26vipers/vipers-camp/pull/175) Post a review for a campsite (01.13.02)
+- [#176](https://github.com/CMPUT301F26vipers/vipers-camp/pull/176) Remove a campsite rating (03.09.01)
+- [#177](https://github.com/CMPUT301F26vipers/vipers-camp/pull/177) Remove a campsite review (03.10.01)
 
-_No merged pull requests this week:_ Huan (working on the final UML).
+_No merged pull requests this week:_ Huan (uploaded the final UML class diagrams and completed the final consistency check; diagram updates are pending).
 
 **Each member: planned vs. done (so far)**
 
 | Member | Planned at the start of the week | Done | Not done yet |
 |---|---|---|---|
 | Maazin | README update, Part 4 wiki records, demo script | ✅ README ([#178](https://github.com/CMPUT301F26vipers/vipers-camp/pull/178)), Part 3 Feedback Review, Part 4 Weekly Breakdown | Demo script |
-| Huan | Final UML class diagrams with design patterns (feedback points 1–3), final consistency check | — | Final UML, final check |
+| Huan | Final UML class diagrams with design patterns (feedback points 1–3), final consistency check | ✅ UML diagrams uploaded, final consistency check completed | Final UML synchronization and consistency fixes |
 | Felix | 02.07.03, 02.10.02, 03.08.01 | ✅ 02.10.02 ([#161](https://github.com/CMPUT301F26vipers/vipers-camp/pull/161)), 03.08.01 ([#162](https://github.com/CMPUT301F26vipers/vipers-camp/pull/162)), 02.07.03 ([#171](https://github.com/CMPUT301F26vipers/vipers-camp/pull/171)) | — |
-| Shail | 01.04.02, 02.04.08, 02.06.01 | ✅ 01.04.02 ([#158](https://github.com/CMPUT301F26vipers/vipers-camp/pull/158)) | 02.04.08: in review ([#174](https://github.com/CMPUT301F26vipers/vipers-camp/pull/174)); 02.06.01 ([#22](https://github.com/CMPUT301F26vipers/vipers-camp/issues/22)): not started |
-| Angad | 03.01.01, 03.02.01, 03.03.01, 03.07.01 | ✅ 03.01.01 ([#167](https://github.com/CMPUT301F26vipers/vipers-camp/pull/167)), 03.02.01 ([#170](https://github.com/CMPUT301F26vipers/vipers-camp/pull/170)), 03.03.01 ([#172](https://github.com/CMPUT301F26vipers/vipers-camp/pull/172)) | 03.07.01: in review ([#180](https://github.com/CMPUT301F26vipers/vipers-camp/pull/180)) |
-| Ihsan | 01.06.02, 01.07.02, 01.13.01, 01.13.02, 03.09.01, 03.10.01, real lottery status on My Campsites (#141) | ✅ 01.06.02 ([#165](https://github.com/CMPUT301F26vipers/vipers-camp/pull/165)), 01.07.02 ([#166](https://github.com/CMPUT301F26vipers/vipers-camp/pull/166)), 01.13.01 ([#168](https://github.com/CMPUT301F26vipers/vipers-camp/pull/168)), lottery status ([#173](https://github.com/CMPUT301F26vipers/vipers-camp/pull/173)) | 01.13.02, 03.09.01, 03.10.01: in review ([#175](https://github.com/CMPUT301F26vipers/vipers-camp/pull/175) – [#177](https://github.com/CMPUT301F26vipers/vipers-camp/pull/177)) |
+| Shail | 01.04.02, 02.04.08, 02.06.01 | ✅ 01.04.02 ([#158](https://github.com/CMPUT301F26vipers/vipers-camp/pull/158)), 02.04.08 ([#174](https://github.com/CMPUT301F26vipers/vipers-camp/pull/174)), 02.06.01 ([#181](https://github.com/CMPUT301F26vipers/vipers-camp/pull/181)) | — |
+| Angad | 03.01.01, 03.02.01, 03.03.01, 03.07.01 | ✅ 03.01.01 ([#167](https://github.com/CMPUT301F26vipers/vipers-camp/pull/167)), 03.02.01 ([#170](https://github.com/CMPUT301F26vipers/vipers-camp/pull/170)), 03.03.01 ([#172](https://github.com/CMPUT301F26vipers/vipers-camp/pull/172)), 03.07.01 ([#180](https://github.com/CMPUT301F26vipers/vipers-camp/pull/180)) | — |
+| Ihsan | 01.06.02, 01.07.02, 01.13.01, 01.13.02, 03.09.01, 03.10.01, real lottery status on My Campsites (#141) | ✅ 01.06.02 ([#165](https://github.com/CMPUT301F26vipers/vipers-camp/pull/165)), 01.07.02 ([#166](https://github.com/CMPUT301F26vipers/vipers-camp/pull/166)), 01.13.01 ([#168](https://github.com/CMPUT301F26vipers/vipers-camp/pull/168)), lottery status ([#173](https://github.com/CMPUT301F26vipers/vipers-camp/pull/173)), 01.13.02 ([#175](https://github.com/CMPUT301F26vipers/vipers-camp/pull/175)), 03.09.01 ([#176](https://github.com/CMPUT301F26vipers/vipers-camp/pull/176)), 03.10.01 ([#177](https://github.com/CMPUT301F26vipers/vipers-camp/pull/177)) | — |
 
 ---
 
@@ -169,11 +175,11 @@ _No merged pull requests this week:_ Huan (working on the final UML).
 | Member | Planned for Part 4 | Done | Not done yet |
 |---|---|---|---|
 | Maazin | 01.06.01, 01.07.01, 01.11.01, 02.02.01, 02.05.01b, 01.08.01, 01.12.01, 01.08.02; deliverables D-1 to D-3 | ✅ All 8 stories merged | — |
-| Huan | 01.10.01, 02.01.02b, 02.12.01, 02.01.02c, 01.14.01, T-04, W-01 (WOW); final UML (D-5), final consistency check (D-8) | ✅ All 7 stories merged | Final UML and final check (Week 4) |
+| Huan | 01.10.01, 02.01.02b, 02.12.01, 02.01.02c, 01.14.01, T-04, W-01 (WOW); final UML (D-5), final consistency check (D-8) | ✅ All 7 stories merged; UML diagrams uploaded and final consistency check completed | Final UML synchronization and consistency fixes |
 | Felix | 02.07.02, 02.10.01, 02.08.01, 02.07.03, 02.10.02, T-14, 03.08.01 | ✅ All 7 merged | — |
-| Shail | 02.04.06, T-12, 02.04.02, 02.06.01, 02.04.08, 01.04.02 | ✅ 4 merged | 02.04.08 in review ([#174](https://github.com/CMPUT301F26vipers/vipers-camp/pull/174)); 02.06.01 ([#22](https://github.com/CMPUT301F26vipers/vipers-camp/issues/22)) not started |
-| Angad | 03.05.01, 03.06.01, 03.01.01, 03.02.01, 03.03.01, 03.12.01, 03.07.01 | ✅ 6 merged | 03.07.01 ([#54](https://github.com/CMPUT301F26vipers/vipers-camp/issues/54)) in review ([#180](https://github.com/CMPUT301F26vipers/vipers-camp/pull/180)) |
-| Ihsan | 02.11.01, 01.05.02, 01.06.02, 01.07.02, 01.13.01, 01.13.02, 03.09.01, 03.10.01 | ✅ 5 merged | 01.13.02, 03.09.01, 03.10.01 in review ([#175](https://github.com/CMPUT301F26vipers/vipers-camp/pull/175) – [#177](https://github.com/CMPUT301F26vipers/vipers-camp/pull/177)) |
+| Shail | 02.04.06, T-12, 02.04.02, 02.06.01, 02.04.08, 01.04.02 | ✅ All 6 merged | — |
+| Angad | 03.05.01, 03.06.01, 03.01.01, 03.02.01, 03.03.01, 03.12.01, 03.07.01 | ✅ All 7 merged | — |
+| Ihsan | 02.11.01, 01.05.02, 01.06.02, 01.07.02, 01.13.01, 01.13.02, 03.09.01, 03.10.01 | ✅ All 8 merged | — |
 
 ---
 
