@@ -27,9 +27,12 @@ Each storyboard starts from where that user begins: the entrant boards from app 
 ![Storyboard B · Campsite Owner: campsites, QR, availability, lotteries and reservations](images/Storyboard-04-SSB2-Owner-Flows.png)
 
 *Part 4 Sequence Updates:*
-- **Owner Open in Maps (O04 $\rightarrow$ External Maps):** When coordinates are saved, tapping "Open in Maps" launches Google Maps via geo-URI; pressing Android Back returns cleanly to O04.
-- **Early Draw Sequence (O09 $\rightarrow$ Draw Confirmation $\rightarrow$ Results):** On Lottery Details (O09), the owner taps "Draw Now" $\rightarrow$ confirms in "Draw Now?" dialog $\rightarrow$ the draw runs, status transitions to Drawn, and the result summary ("Draw done: X of Y entrants won") is displayed.
-- **Multi-Campsite Picker (O08 / O10):** The campsite picker displays only the owner's active campsites. Other owners' campsites are excluded from multi-site lottery creation.
+- **Owner Open in Maps (O04 → External Maps):** When coordinates are saved, tapping "Open in Maps" launches Google Maps via geo-URI; pressing Android Back returns cleanly to O04.
+- **Early Draw Sequence (O09 → Draw Confirmation → Results):** On Lottery Details (O09), the lottery creator taps "Draw Now" → confirms in "Draw Now?" dialog → the draw runs, status transitions to Drawn, and the result summary ("Draw done: X of Y entrants won") is displayed.
+- **Multi-Campsite Picker (O08 / O10, US 02.04.02):** The owner can select multiple active campsites they own to include in a single lottery.
+- **Cross-Owner Lottery Invitation (O08 / O10 → E10 → O09, US 02.04.08):** The lottery creator selects another owner's campsite from the optional invitation section. The invited owner receives a lottery invitation in Notifications (E10), opens Lottery Details (O09), and taps "Accept Invite". Once ownership and availability are validated, the campsite joins the shared lottery.
+- **Shared Lottery Management (O09 → O11 / O12):** Participating owners can view the shared waiting list, send notification broadcasts and remove their own campsites. Removing their last campsite revokes their co-owner access. Only the lottery creator can edit the lottery, invite additional campsites or run the manual draw.
+- **Shared Lottery Reservation (E10 → E11):** Entrants from the participating campsites join the same waiting list. Winners can select an eligible accepted campsite and its available nights when reserving.
 
 ### Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications
 ![Storyboard B2 · Campsite Owner: past and cancelled bookings, sent notifications](images/Storyboard-05-SSB2b-Owner-Flows-2.png)
@@ -43,18 +46,18 @@ Each storyboard starts from where that user begins: the entrant boards from app 
 ### Storyboard C3 · Admin: moderating campsite ratings and reviews (A10)
 - **Remove Campsite Rating Flow (US 03.09.01):**
   1. An administrator opens Campsite Details (E05/A10).
-  2. The Admin Ratings list shows each entrant rating with an individual "Remove" button.
+  2. The Admin Ratings list shows each active entrant rating with an individual "Remove" button.
   3. The admin taps "Remove" on an unfair or policy-violating rating.
   4. The confirmation dialog `dialog_remove_rating` ("Remove rating?") is presented.
-  5. The admin confirms $\rightarrow$ `removeRating` executes inside an atomic Firestore transaction.
-  6. The rating is marked `removed = true`, `ratingSum` and `ratingCount` on the campsite are recalculated, and the updated average immediately refreshes on details and search results.
+  5. The admin confirms → `removeRating` executes inside an atomic Firestore transaction.
+  6. The rating is marked `ratingRemoved = true`, its stars are subtracted from `ratingSum`, and `ratingCount` is decremented. The campsite's average rating reflects the updated totals.
 - **Remove Policy-Violating Review Flow (US 03.10.01):**
   1. An administrator opens Campsite Details (E05/A10).
-  2. In the Reviews section, each review card displays a "Remove" button.
+  2. In the Reviews section, each visible review card displays a "Remove" button.
   3. The admin taps "Remove" on an offensive or abusive review.
   4. The confirmation dialog `dialog_remove_review` ("Remove review?") is presented.
-  5. The admin confirms $\rightarrow$ `removeReview` marks the rating record `removed = true`.
-  6. The offensive text is excluded from `hasVisibleReview` and instantly disappears from the campsite details screen, while preserving the entrant's numerical star rating.
+  5. The admin confirms → `removeReview` marks the rating record `reviewRemoved = true`.
+  6. The review text is excluded from `hasVisibleReview` and disappears from the campsite details screen, while preserving the entrant's numerical star rating and campsite rating totals.
 
 ## Customer scenarios
 
